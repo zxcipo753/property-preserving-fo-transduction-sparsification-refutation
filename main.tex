@@ -1856,8 +1856,18 @@ exceptional incidences. Neither yields different labeled answers from a common c
 record. The finite search in Section~\ref{sec:diagonal} establishes computability.
 The program does not construct the diagonal sequence or provide a formal verification.
 
+\section*{Formalization}
+The Lean~4 library proves the 17 numbered results. For Theorem~\ref{thm:main}
+it searches for the first code passing finite tests. The resulting sequence
+need not coincide with the one chosen in Section~\ref{sec:diagonal}.
+For Theorem~\ref{thm:two} the proof uses eight anchors in each component
+of the representative graph containing a \(K_{4,4}\).
+For Proposition~\ref{prop:labels} it replaces the regular bases by incidences
+between integer points and lines. The independent program \texttt{verify.py}
+checks finite examples and inequalities. No Lean proof uses its output.
+
 \section*{Author contributions and AI disclosure}
-Qian Peng and Peiwei Wu conceived the research program, shaped the mathematical framework and proof strategy, reviewed and revised the manuscript, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript drafting.
+Qian Peng and Peiwei Wu conceived the research program, shaped the mathematical framework and proof strategy, reviewed and revised the manuscript and the Lean 4 formalization scope, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, Lean 4 formalization, verification scripting, and manuscript drafting.
 
 \begin{thebibliography}{9}
 

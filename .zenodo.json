@@ -2,7 +2,7 @@
   "title": "Refutation of Property-Preserving First-Order Transduction Sparsification",
   "upload_type": "publication",
   "publication_type": "preprint",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "publication_date": "2026-12-30",
   "creators": [
     {
@@ -14,7 +14,7 @@
       "orcid": "0009-0008-3096-1669"
     }
   ],
-  "description": "We construct a monadically stable graph class of semi-induced half-graph height three with no weakly sparse representative under first-order transduction equivalence. For any two fixed transductions and any fixed biclique exclusion on the intermediate graphs, only finitely many members of our computable sequence can be recovered from the whole sequence. The hereditary closure also refutes the property-preserving sparsification conjecture. Adding all loops gives a counterexample to the existential positive refinement for reflexive graphs. Both classes have explicit one-way sparse representations. At height at most two every class of simple graphs is equivalent without copying to a class excluding the biclique of order four.\n\nThe accompanying Python program checks finite examples and arithmetic inequalities.",
+  "description": "We construct a monadically stable graph class of semi-induced half-graph height three with no weakly sparse representative under first-order transduction equivalence. For any two fixed transductions and any fixed biclique exclusion on the intermediate graphs, only finitely many members of our computable sequence can be recovered from the whole sequence. The hereditary closure also refutes the property-preserving sparsification conjecture. Adding all loops gives a counterexample to the existential positive refinement for reflexive graphs. Both classes have explicit one-way sparse representations. At height at most two every class of simple graphs is equivalent without copying to a class excluding the biclique of order four. The Lean 4 proofs cover the separation, the reflexive and subsequence results, the height-two encodings and the obstruction to prediction by common labels.",
   "keywords": [
     "first-order transductions",
     "monadic stability",
@@ -28,6 +28,20 @@
       "scheme": "url",
       "relation": "isSupplementedBy",
       "resource_type": "software"
+    },
+    {
+      "identifier": "10.5281/zenodo.25784901",
+      "scheme": "doi",
+      "relation": "isVersionOf",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "10.5281/zenodo.25785913",
+      "scheme": "doi",
+      "relation": "isNewVersionOf",
+      "resource_type": "publication-preprint"
     }
-  ]
+  ],
+  "license": "cc-by-4.0",
+  "access_right": "open"
 }
