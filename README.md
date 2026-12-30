@@ -1,8 +1,12 @@
 # Refutation of Property-Preserving First-Order Transduction Sparsification
 
-Qian Peng and Peiwei Wu · v1.0.1 · December 30, 2026
+Qian Peng and Peiwei Wu · December 30, 2026
 
-The preprint refutes the property-level sparsification conjecture of Mählmann and Siebertz (arXiv:2601.15890, Conjecture 1.3, and LICS 2026, Conjecture 3). The witness class is monadically stable, has semi-induced half-graph height three, and excludes co-matchings of order three. Sparse incidence graphs suffice to generate it. Yet no weakly sparse class transducible from the witness can generate it in return, even with fixed copying factors. The separation also holds for the hereditary closure.
+Corresponding author Qian Peng · qianpeng@student.unimelb.edu.au
+
+The preprint refutes the property-preserving sparsification conjectures of Mählmann and Siebertz ([LICS 2026](https://doi.org/10.4230/LIPIcs.LICS.2026.67), Conjectures 3 and 7, numbered 1.3 and 1.7 in [the preprint](https://arxiv.org/abs/2601.15890v1)). The witness is a monadically stable class given by a computable sequence of graphs. Each graph has semi-induced half-graph height three and excludes the co-matching of order three. A fixed pair of first-order transductions through intermediates excluding a fixed biclique recovers only finitely many sequence members from the whole sequence, even with fixed copying factors.
+
+The hereditary closure also has no weakly sparse representative under transduction equivalence. Adding all loops yields the reflexive counterexample for existential positive transductions. Both witnesses admit explicit one-way representations from nowhere dense incidence graphs. Every class of simple graphs of height at most two is equivalent without copying to a class excluding the biclique of order four.
 
 ## Manuscript and finite checks
 
@@ -12,7 +16,7 @@ The preprint refutes the property-level sparsification conjecture of Mählmann a
 OMP_NUM_THREADS=1 python3 -IB -W error verify.py
 ```
 
-Keep assertions enabled. A successful run prints a final line beginning with `PASS` and exits with status 0. The script checks finite cases of locality, copying, reconstruction, pruning, and the counting inequalities. It also checks the collision after simultaneous block deletions in Appendix B of `main.tex`. The manuscript proves the unbounded claims.
+Keep assertions enabled. A successful run prints a final line beginning with `PASS` and exits with status 0. The script checks finite cases of locality, copying, reconstruction, pruning and the counting inequalities. It also tests the collision after simultaneous block deletions in Appendix B, reflexive decoding and the height-two argument. The manuscript proves the unbounded claims. The script does not generate the witness sequence.
 
 ## Author contributions and AI disclosure
 

@@ -9,6 +9,7 @@
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
 \setlength{\emergencystretch}{2em}
 \raggedbottom
 
@@ -20,31 +21,31 @@
 \maketitle
 
 \begin{abstract}
-We refute the property-level first-order (FO) transduction sparsification conjecture of
-M\"ahlmann and Siebertz (arXiv:2601.15890, Conjecture~1.3, and LICS 2026, Conjecture~3).
-We construct a monadically stable graph class \(\mathcal C_0\) and use the
-FO-transduction-closed property of being first-order transducible from \(\mathcal C_0\).
-Every member has semi-induced half-graph height exactly three and excludes the semi-induced
-co-matching of order three.
-We give a one-way FO interpretation on point-marked incidence graphs from a nowhere dense class.
-Yet for every pair of first-order transductions \(S,U\) with arbitrary fixed positive copying
-factors and every integer \(b\ge1\), some member of \(\mathcal C_0\) is absent from
+We construct a monadically stable graph class of semi-induced half-graph height three
+with no weakly sparse representative under first-order (FO) transduction equivalence.
+This height is sharp. Every class of height at most two is equivalent without copying
+to a class excluding \(K_{4,4}\). Our witness \(\mathcal C_0\) consists of a computable
+sequence of hypergraph shadows whose incidence graphs form a nowhere dense class.
+For every pair of FO transductions \(S,U\) with arbitrary fixed copying factors and
+every integer \(b\ge1\), only finitely many members of \(\mathcal C_0\) belong to
 \[
     U\bigl(S(\mathcal C_0)\cap\mathcal B_b\bigr),
 \]
-where \(\mathcal B_b\) excludes the semi-induced biclique of order \(b\).
-The hereditary closure witnesses the same failure.
-The proof counts labeled reconstructions from hypergraph shadows, using local types and a
-finite vector of sentences evaluated on the entire marked source.
+where \(\mathcal B_b\) excludes the biclique of order \(b\).
+Taking FO transducibility from \(\mathcal C_0\) as the property refutes
+M\"ahlmann and Siebertz's property-preserving sparsification conjecture
+(LICS 2026, Conjecture~3). The hereditary closure also witnesses the failure.
+Since the shadows exclude the semi-induced co-matching of order three, their reflexive
+closures refute the existential positive refinement (Conjecture~7) as well.
+The proof counts reconstructions from all possible sources, using local types and
+sentences evaluated on the entire marked source.
 \end{abstract}
 
 \section{Introduction}\label{sec:intro}
 
-A sparse representation of a graph class can preserve enough information to recover every
-graph and still lose a property of the class. The distinction depends on which direction of
-transduction is required. We exhibit a class for which a single formula recovers the graphs
-from sparse incidence structures, but no uniformly biclique-free class is
-transduction-equivalent to it.
+A single formula recovers every graph in our class from a sparse incidence graph.
+Yet no uniformly biclique-free class is transduction-equivalent to it. This asymmetry
+matters when a sparse class must inherit a property of the class it represents.
 
 \subsection{The property question}
 
@@ -73,35 +74,76 @@ M\"ahlmann and Siebertz ask whether, for every nontrivial transduction-closed pr
 \item There is a weakly sparse class \(\mathcal D\) with property \(\mathcal P\) such that
 \(\mathcal A\preceq\mathcal D\).
 \end{enumerate}
-We disprove the implication from condition~1 to condition~2. Even the stronger hypothesis of
-monadic stability on the first side does not suffice. We use monadic stability in the sense
-that the class of all half-graphs cannot be transduced. In fact we bound the height in every
-fixed transduction image directly.
+We disprove the implication from condition~1 to condition~2 even for a monadically stable
+class. Here monadic stability means that no FO transduction produces all half-graphs.
+We directly bound the height in every fixed transduction image.
 
-For comparison, unrestricted sparsification of monadically stable classes asks for a sparse
-source from which the original class can be transduced. It imposes no requirement that the
-source inherit a prescribed class property. Our companion work \cite{PW} concerns this
-unrestricted problem. The construction here gives the one-way representation explicitly.
-All arguments for the separation are self-contained.
+The middle column gives the one-way result stated in our companion work \cite[Theorem~1]{PW}.
+The last column gives the disputed implication, where \(\mathcal P\) ranges over
+nontrivial transduction-closed properties. In both columns the host class and decoder
+are fixed for the entire target class \(\mathcal C\). The host graph and its marks may
+vary with the target graph.
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcc@{}}
+\hline
+\textbf{Requirement} & \textbf{Ordinary existence} & \textbf{Property preservation} \\
+\hline
+Quantify first & \(\forall\,\mathcal C\) & \(\forall\,\mathcal P\,\forall\,\mathcal C\) \\
+Assume & \(\mathcal C\) monadically stable & \(\mathcal P(\mathcal C)\) and bounded height \\
+Choose once & \(\exists\,\mathcal D,T\) & \(\exists\,b\ge1\,\exists\,\mathcal D,U\) \\
+Sparsity & \(\mathcal D\) nowhere dense & \(\mathcal D\subseteq\mathcal B_b\) \\
+Coverage & \(\mathcal C\subseteq T(\mathcal D)\) & \(\mathcal C\subseteq U(\mathcal D)\) \\
+Inheritance & none required & \(\mathcal P(\mathcal D)\) \\
+\hline
+\end{tabular*}
+\end{center}
+
+Our witness admits the one-way representation explicitly. For the property chosen in
+Section~\ref{sec:reduction}, inheritance also requires \(\mathcal D\preceq\mathcal C\).
+The separation proof is self-contained.
 
 \begin{theorem}\label{thm:main}
-There is a class \(\mathcal C_0\) consisting of one graph at each of a strictly increasing
-sequence of orders with the following properties.
+There is a computable sequence \(G_1,G_2,\ldots\) of strictly increasing orders
+whose class \(\mathcal C_0\) has the following properties.
 \begin{enumerate}
 \item For every fixed FO transduction \(T\), the height in \(T(\mathcal C_0)\) is bounded by a
 constant depending only on \(T\).
 \item Every graph in \(\mathcal C_0\) has height exactly three and excludes the co-matching of
 order three.
 \item For every pair of FO transductions \(S,U\) with arbitrary respective fixed positive
-copying factors \(k,\ell\), and every integer \(b\ge1\),
+copying factors \(k,\ell\), and every integer \(b\ge1\), the intersection of
+\(\mathcal C_0\) with \(U(S(\mathcal C_0)\cap\mathcal B_b)\) is finite. In particular,
 \begin{equation}\label{eq:miss}
     \mathcal C_0\ \nsubseteq\ U\bigl(S(\mathcal C_0)\cap\mathcal B_b\bigr).
 \end{equation}
 \end{enumerate}
-The hereditary closure satisfies the same upper bounds and the analogue of \eqref{eq:miss}.
+The hereditary closure satisfies the same height and co-matching bounds from above
+and the analogue of \eqref{eq:miss}.
 Both classes admit a one-way FO transduction from a nowhere dense sequence of incidence graphs
 of girth tending to infinity. The separation holds even if intermediate graphs may have loops.
 \end{theorem}
+
+The height is sharp even among arbitrary classes of simple graphs.
+Theorem~\ref{thm:two} gives a copying-free equivalence with a subclass of
+\(\mathcal B_4\) at height at most two. Its key observation is that after choosing
+one representative per twin class, a component containing \(K_{4,4}\) is
+a clique or a complete bipartite graph with at most a matching deleted in either case.
+The finiteness assertion above concerns the chosen sequence. By
+Section~\ref{sec:diagonal}, the maximum shadow degree is at most
+\((d-1)\log_2 n\le(\log_2 n)^2\). Greedy independent sets have size at least
+\(n/(1+(\log_2 n)^2)\), so even the identity through edgeless graphs recovers
+infinitely many members of the hereditary closure.
+
+The \href{https://doi.org/10.5281/zenodo.25784902}{original construction}
+and its \href{https://doi.org/10.5281/zenodo.25785913}{archived proof} give
+noncoverage and a positive result for lower-height incidence shadows. Here
+we make the sequence computable, obtain finite intersection and compare its
+subsequences in Corollary~\ref{cor:subsequences}. The height-two theorem
+removes the restriction to shadows. Corollary~\ref{cor:ep} spells out the
+consequence for reflexive graphs.
 
 Braunfeld, Ne\v{s}et\v{r}il, Ossona de Mendez and Siebertz ask whether every monadically
 stable class has a weakly sparse representative in its transduction-equivalence class
@@ -163,41 +205,77 @@ the intended colorings to realize the outputs.
 
 \subsection{Reduction and proof strategy}\label{sec:reduction}
 
-By composition the following property is transduction-closed, including under passage to
-subclasses.
+Composition and passage to subclasses make the following property transduction-closed.
 \begin{equation}\label{eq:property}
     \mathcal P_{\mathcal C_0}(\mathcal E)
     \quad\Longleftrightarrow\quad \mathcal E\preceq\mathcal C_0.
 \end{equation}
-The identity gives \(\mathcal C_0\) this property. The class of all graphs cannot have this
-property, since its height would then be bounded by Theorem~\ref{thm:main}. Under condition~2,
-some fixed \(S,U,b\) would give
+The identity gives \(\mathcal C_0\) this property. The class of all graphs fails it by
+the height bound in Theorem~\ref{thm:main}. For this property, condition~2 requires
+fixed \(S,U,b\) and a class \(\mathcal D\) satisfying
 \[
     \mathcal D\subseteq S(\mathcal C_0)\cap\mathcal B_b,
     \qquad \mathcal C_0\subseteq U(\mathcal D),
 \]
-contradicting \eqref{eq:miss}. We may take \eqref{eq:property} in the common format or
-separately in either convention. In the universe allowing loops, keep the diagonal bits in the
-rules and use the same property on that universe. Our witnesses remain simple.
+where the intersection itself is the largest admissible host for \(S,b\).
+Thus condition~2 holds exactly when some such intersection has a \(U\)-image covering
+\(\mathcal C_0\). In the negation \eqref{eq:miss}, the target may depend on the triple
+but must work against every source. Explicitly,
+\[
+  \forall S,U\;\forall b\ge1\;\exists G\in\mathcal C_0\;\forall H\in\mathcal C_0
+  \qquad G\notin U\bigl(S(\{H\})\cap\mathcal B_b\bigr).
+\]
+We may use \eqref{eq:property} in the common format or separately in either convention.
+In the universe allowing loops we keep the diagonal bits and use the same property there.
+Our witnesses remain simple.
 
-Our graphs are shadows of uniform hypergraphs. Each block induces a clique in the shadow.
-Large incidence girth lets us recover each block from any one of its edges. When enough
-branches of the incidence graph look alike to the first rule, an intermediate edge crossing
-such a block would force a biclique. We can then omit the block from a description of the
-intermediate graph, provided we retain enough information about the original neighborhoods.
+There is a second consequence for existential positive (EP) transductions, which
+use only existential quantifiers, conjunction and disjunction over atoms.
+In the terminology of \cite{MSpre,MSlics}, a class is semi-ladder-free if it excludes
+both arbitrarily large half-graphs and arbitrarily large co-matchings.
 
-An output may also come from a much larger input. We therefore compare the number of labeled
-candidates of a given order with two counts of possible reconstructions.
-Sections~\ref{sec:local} and~\ref{sec:stable} develop locality and stability.
-Section~\ref{sec:forest} bounds the union over all sufficiently large-girth sources by
-encoding a forest. Sections~\ref{sec:erase} and~\ref{sec:decode} bound reconstructions at the
-current order by omitting blocks that cannot support an intermediate edge.
-Sections~\ref{sec:sample} and~\ref{sec:diagonal} supply enough candidates after pruning and
-choose the sequence. Section~\ref{sec:height} proves the height assertion and a converse for
-lower-height shadows. Appendix~\ref{app:quantifiers} examines the quantifiers.
-Appendices~\ref{app:records} and~\ref{app:counts} explain which parts of the records and
-counts are essential. Appendix~\ref{app:positive} considers restricted reductions, and
-Appendix~\ref{app:finite} describes the finite checks.
+\begin{corollary}\label{cor:ep}
+The implication from (1) to (2) in \cite[Conjecture~1.7]{MSpre} and
+\cite[Conjecture~7]{MSlics} fails. There is a semi-ladder-free class of reflexive
+graphs with a nontrivial FO-transduction-closed property that admits no EP
+transduction from a weakly sparse reflexive class with that property.
+\end{corollary}
+
+\begin{proof}
+Add all loops to the hereditary witness. The patterns use disjoint sides, so the
+bounds in Theorem~\ref{thm:main} persist. Adding and deleting all loops are FO
+operations, hence the reflexive class has property \eqref{eq:property} in the
+universe allowing loops. An EP decoder from the proposed host followed by FO loop
+deletion would recover the hereditary witness, contradicting \eqref{eq:miss}.
+
+The one-way EP representation is explicit. Add all loops to the incidence graphs,
+mark blocks by \(B\) and select the desired points with a separate mark. On these
+points use
+\[
+  E(x,y)\ \lor\ \exists z\,\bigl(B(z)\land E(x,z)\land E(y,z)\bigr).
+\]
+The first disjunct supplies just the diagonal. Loops do not change shallow clique
+minors. This gives the one-way conclusion of \cite[Conjecture~6]{MSlics} on this class.
+\end{proof}
+
+\subsection{Two counts for one target}
+
+Our graphs are shadows of uniform hypergraphs. Each block induces a clique, and large
+incidence girth lets us recover a block from any of its edges. If sufficiently many
+branches at a block look alike to the first rule, an intermediate edge across it would
+force a biclique. We can omit such blocks from the description of the intermediate
+graph while recording local data from the original neighborhoods.
+
+A larger source might still produce the target. We therefore compare the number of labeled
+candidates with two bounds on reconstructions. After locality and stability
+(Sections~\ref{sec:local} and~\ref{sec:stable}), Section~\ref{sec:forest} gives one forest
+count for all sources of sufficiently large girth. Sections~\ref{sec:erase}
+and~\ref{sec:decode} count current-order reconstructions by omitting blocks.
+Sections~\ref{sec:sample} and~\ref{sec:diagonal} count the pruned candidates and choose the
+sequence. Section~\ref{sec:height} proves the exact height and the positive result
+at height at most two. The appendices examine the quantifiers
+(\ref{app:quantifiers}), the records and counts (\ref{app:records}, \ref{app:counts}),
+restricted reductions (\ref{app:positive}) and finite checks (\ref{app:finite}).
 
 \section{Finite types, gluing and locality}\label{sec:local}
 
@@ -286,30 +364,31 @@ this local type at mutual distances \(>2a\). These are basic local sentences of 
 by restriction as in Section~\ref{sec:glue}. By \eqref{eq:types} the list grows by at most
 \((m+1)T(t,1)\) entries.
 
-Compare two tuples with the same new data. We must match one arbitrary extra vertex, keeping
-the preceding data for the extended tuples. The old tuple's smaller radius-\(r\) type at rank
-\(t\) is readable at rank \(t+r\).
+Take two tuples with the same new data. For each extra vertex on either side we must
+match the rank-\(t\) type of the extended tuple in the union of its radius-\(r\) balls.
+The old tuple's radius-\(r\) type at rank \(t\) is readable at rank \(t+r\).
 
-If the new vertex lies within \(a\) of the tuple, test existence there with its specified
-extended local type. This uses rank at most \(1+\max(a,t+r)\), and the required balls lie
-within \(a+r\). If it is farther, its radius-\(r\) ball is disjoint and anticomplete to the
-old smaller balls. By gluing rule~\ref{rule:union} it suffices to match its singleton local
-type \(\tau\) at distance \(>a\).
+\emph{Within distance \(a\).} Test for a vertex in this range with the specified extended
+local type. The test has rank at most \(1+\max(a,t+r)\), and all required balls lie
+within \(a+r\) of the tuple.
 
-Test for this type at a distance \(s\) from the tuple with \(a<s\le3a\), using rank at most
-\(1+\max(3a,t+r)\). A positive answer on either side gives the desired match on both.
-Otherwise the given witness is beyond \(3a\). Among vertices of type \(\tau\) within \(a\) of
-the tuple let \(u\) be the maximum size of a set at mutual distances \(>2a\). It is at most
-\(m\), by assigning each to a nearby coordinate. The tests for sizes \(1,\ldots,m\) have rank
-at most \(m+\max(2a,t+r)\). They give the same \(u\) on both sides. The distance tests between
-near vertices need only paths within \(3a\) of the tuple, and the annulus tests need balls
-within \(3a+r\). Thus every local test used fits the chosen radius and rank.
+\emph{Beyond distance \(a\).} The new radius-\(r\) ball is disjoint and anticomplete to
+the old ones. By gluing rule~\ref{rule:union} we need only realize its singleton local
+type \(\tau\) at distance \(>a\). First test for \(\tau\) at distance \(s\) with \(a<s\le3a\).
+This takes rank at most \(1+\max(3a,t+r)\). A positive answer on either side gives a
+match on both.
 
-The remote witness augments a near maximum to a packing of size \(u+1\) in the first graph.
-The corresponding \emph{ambient sentence} gives such a packing in the second. At least one
-member is farther than \(a\), as required. This works in either direction. The inherited
-sentence list and the induction hypothesis now give equality of the extension types, proving
-the lemma.
+Otherwise the witness lies beyond \(3a\). Let \(u\) be the maximum number of vertices of
+type \(\tau\) within \(a\) of the tuple at mutual distances \(>2a\). Assigning each to a
+nearby coordinate bounds \(u\) by \(m\). Tests for sizes \(1,\ldots,m\) have rank at most
+\(m+\max(2a,t+r)\), so both tuples give the same \(u\). Paths testing distances between
+near vertices stay within \(3a\) of the tuple, and the annulus test uses balls within
+\(3a+r\). All these tests fit the chosen radius and rank.
+
+The remote witness extends a maximum near packing to size \(u+1\). The corresponding
+\emph{ambient sentence} supplies a packing of that size on the other side. At least one
+member lies beyond \(a\), as required. Matching works in both directions. The inherited
+sentences and the induction hypothesis now give equality of the extension types.
 \end{proof}
 
 \subsection{Tables for binary tests}\label{sec:tables}
@@ -386,23 +465,24 @@ tree.
 \end{lemma}
 
 \begin{proof}
-We prove this by induction on height, the single vertex case being immediate. Discard the at
-most two indices using the root. At each index record the rank-\(v\) types of the two child
-subtrees containing its entries, each with child root and that entry distinguished. If ladders
-have unbounded length, pigeonholing leaves unbounded lengths with the two types constant by
-role. Write \(A_i,B_i\) for the actual child subtrees of row and column at index \(i\). For
-\(i<j\), if \(A_i\ne B_j\) and \(A_j\ne B_i\), the two cross pairs have the same rank-\(v\)
-type in the rooted tree. Match the two pointed subtrees by role. Forgetting the points shows
-that the same multiset of two unpointed rooted types was removed on each side. Pair all other
-child subtrees by type and apply gluing rule~\ref{rule:children}. This contradicts the
-opposite cross bits.
+Induct on height, starting with a single vertex. Suppose there are arbitrarily long
+ladders. Discard the at most two indices using the root. Let \(A_i,B_i\) be the child
+subtrees containing the row and column at index \(i\). Record each subtree's rank-\(v\)
+type with its root and the corresponding entry distinguished. Finite pigeonholing leaves
+arbitrarily long ladders with both types constant by role.
 
-Consequently for every \(j>1\), either \(B_j=A_1\) or \(A_j=B_1\). On at least half these
-indices one role is in a fixed subtree. At most one of their opposite entries is outside it,
-since two would again give both cross inequalities. We obtain unbounded ladders in one child
-subtree per tree. Equal pair types there with its root named imply equal pair types in the
-original rooted tree by gluing to the unchanged exterior. Induction on height rules this out.
-This argument uses only finite pigeonholing.
+For \(i<j\), suppose \(A_i\ne B_j\) and \(A_j\ne B_i\). In comparing the two cross pairs,
+match the pointed subtrees by role. Forgetting the points shows that we removed the same
+multiset of two unpointed rooted types on each side. Pair all remaining subtrees by type.
+Gluing rule~\ref{rule:children} gives equal rank-\(v\) types for the cross pairs in the
+rooted tree, contradicting their opposite bits.
+
+Thus for every \(j>1\), either \(B_j=A_1\) or \(A_j=B_1\). On at least half these indices
+one role lies in a fixed subtree. At most one opposite entry lies outside it, since two
+would again give both cross inequalities. This yields arbitrarily long ladders inside a
+single child subtree per tree. Equal pair types there with its root named give equal pair
+types in the original rooted tree by gluing to the unchanged exterior. This contradicts
+induction at the smaller height.
 \end{proof}
 
 \subsection{Girth tending to infinity}
@@ -419,16 +499,18 @@ unbounded lengths with constant tags for each role by keeping a largest class of
 the indices. Apply Lemma~\ref{lem:local} to the pulled-back edge tests. Thin once more to
 constant singleton ball types by role. In each graph there is one far bit for these roles.
 
-If the far bit is zero, the first row is within \(L\) of every column, and every row is within
-\(L\) of the last column. If it is one, the last row is within \(L\) of every preceding
-column, and each row after the first is within \(L\) of the first column. In the latter case
-drop the two extreme indices. In either case the retained vertices lie within \(2L\) of one
-center, the first row in the zero case and the last row in the one case. All their required
-balls lie inside a radius-\((2L+R)\) ball. This ball is a tree for all sufficiently late
-inputs. In it, the rank-\((q+R)\) type of an ordered pair determines its local pair type by
-restriction. The ambient vector is fixed across that tree's tested pairs. Thus the relation on
-the tested pairs is given by a set of rooted tree types, contradicting Lemma~\ref{lem:trees}.
-Finitely many earlier inputs give bounded output orders even with copying.
+If the far bit is zero, the first row is within \(L\) of every column and every row is
+within \(L\) of the last column. Thus the first row is within \(2L\) of all entries.
+If the bit is one, the last row is within \(L\) of every preceding column and each row
+after the first is within \(L\) of the first column. Drop the two extreme indices.
+The original last row is within \(2L\) of all remaining entries.
+
+In either case a single radius-\((2L+R)\) ball contains every required ball. On all
+sufficiently late inputs it is a tree. There the rank-\((q+R)\) type of an ordered pair
+determines its local pair type by restriction. The ambient vector is fixed across the
+tested pairs, so a set of rooted tree types gives their relation, contradicting
+Lemma~\ref{lem:trees}. The finitely many earlier inputs have bounded output orders even
+with copying.
 
 To see nowhere denseness, fix any nonnegative integer \(r\). We must bound the order of a
 clique minor of depth \(r\). A clique minor of depth \(r\) uses disjoint connected vertex
@@ -465,14 +547,14 @@ for explicit constants \(H_0,C\) depending only on the fixed rule.
 \end{lemma}
 
 \begin{proof}
-There are at most \(n\) distinct origins of the selected output vertices. Take the induced
-union \(F\) of their radius-\(R'\) balls. On the distinct origins link two whose distance is
-at most \(L'\). Balls from different connected components of this auxiliary graph are disjoint
-and anticomplete. For a link, a shortest path between the origins is in the union, since every
-vertex of the path is within \(R'\) of at least one end. Thus each component of \(F\)
-corresponds to one cluster of origins. With \(j\) origins a cluster is contained in a ball of
-radius \((j-1)L'+R'\) around any one of them, by chaining links. The girth assumption makes
-\(F\) a forest.
+Link two distinct selected origins when their distance is at most \(L'\), and call the
+connected components of this auxiliary graph \emph{clusters}. Let \(F\) be the induced
+union of the radius-\(R'\) balls about all selected origins, of which there are at most \(n\).
+Balls in different clusters are disjoint and anticomplete. For each link, a shortest path
+lies in the union since each path vertex is within \(R'\) of an end. Thus the components
+of \(F\) correspond exactly to the clusters. Chaining links puts the component of a cluster
+of \(j\) origins in a ball of radius \((j-1)L'+R'\) about any of them. The girth bound
+makes \(F\) a forest.
 
 Within each cluster start with one origin and repeatedly add a link to an as yet unreached
 origin until all are reached. Keep the origins and the short paths for these links. Their
@@ -505,12 +587,12 @@ of \emph{global basic local sentences on the original, fully marked source}. Thi
 witnesses wholly outside \(F\). The vector is stored once per record.
 \end{itemize}
 
-Gluing rule~\ref{rule:attach} gives equality at rank \(q'+R'\) in \(F\) with all vertices of
-\(K\) named for any two instances with the same record. Restricting to the union of the two
-required balls gives rank \(q'\) agreement for every pair, also for coincident origins. These
-balls are the original ones by the shortest-path observation of Section~\ref{sec:local}.
-Lemma~\ref{lem:local} with the recorded ambient vector therefore gives every edge bit. There
-is no need to evaluate the composed formula in \(F\).
+Compare any two realizations of one record, possibly from different sources.
+Gluing rule~\ref{rule:attach} gives agreement at rank \(q'+R'\) in \(F\) with all vertices
+of \(K\) named. Restriction to the union of the two required balls gives rank \(q'\)
+agreement for every pair, even for coincident origins. The balls are the original ones by the
+shortest-path observation of Section~\ref{sec:local}. Lemma~\ref{lem:local} and the stored
+ambient vector give every edge bit without evaluating the composition in \(F\).
 
 The number of records is at most
 \[
@@ -524,6 +606,36 @@ proves \eqref{eq:forest} with no multiplier for the number or sizes of sources.
 In particular a component disjoint from the entire forest can influence the output through the
 sentence vector. The record charges for this vector even when the local part of the record is
 fixed.
+
+\begin{lemma}[Effective cover]\label{lem:effective}
+One can compute a finite list containing every output in Lemma~\ref{lem:forest},
+of size at most \(2^{C^* n\log_2(2n)}\), where
+\[
+  s=q'+R',\qquad C^*=C+P^2T(s,2).
+\]
+\end{lemma}
+
+\begin{proof}
+We need not decide whether a record comes from an actual high-girth source.
+Every piece hanging at a vertex of \(K\), including its root, has height at most
+\(R'\). Indeed a path of length at most \(R'\) to a selected origin lies in \(F\)
+and must pass through the attachment. In each such rooted tree, working upwards,
+retain at most \(s\) children of each rooted rank-\(s\) type, keeping all if fewer
+are present. Rule~\ref{rule:children} preserves the rooted type. Thus representatives
+for all needed types can be found by enumerating all marked trees of height at most
+\(R'\) and branching at most \(sT(s,1)\), computing their types by definition
+and keeping just one representative per type.
+
+Enumerate the records of Lemma~\ref{lem:forest} with these representatives, and
+glue them to the ordered forest. Allow every binary table on ordered pairs of tags
+and rank-\(s\) pair types in the resulting forest. This costs at most \(P^2T(s,2)\)
+additional bits per record. In an actual realization, each such pair type determines
+the rank-\(q'\) local type by restriction, and the ambient vector is common to all
+pairs. Hence one of the tables gives all the correct answers. Replacing the pieces
+preserves these pair types by rule~\ref{rule:attach}, including at repeated origins.
+Discard ill-formed masks and nonsymmetric outputs. The stated bound follows from
+\eqref{eq:forest}, since \(n\log_2(2n)\ge1\).
+\end{proof}
 
 \section{Omitting blocks from the intermediate description}\label{sec:erase}
 
@@ -560,15 +672,16 @@ a block \emph{erasable} if all its \(d\) points have one color and no incidence 
 exceptional. Erasability refers to this particular marking. Neither alphabet depends on
 \(n,m\) or the maximum degree.
 
-Fix such a block \(e\). For \(x\in e\), call the component of \(B_W(e)-e\) rooted at \(x\) the
-\emph{arm} \(A_x\). This consists of \(x\) and the child trees of \(B_{W-1}(x)\) other than
-the one toward \(e\). Indeed the latter ball lies in \(B_W(e)\), and each path down the
-\(x\)-branch has at most \(W-1\) steps after \(x\). Removing the incidence to \(e\) leaves its
-type count at least \(u\). Thus all \(A_x\) have the same rank-\(u\) rooted type by gluing
-rule~\ref{rule:children}. Indeed, for any child type with count below \(u+1\) the full count
-is fixed by the color and cannot be reduced. Each other type still has at least \(u\)
-occurrences after the removal. The extra unit in the cap lets the histogram certify this
-reserve. Equality at cap \(u\) alone would give no such certificate.
+Fix an erasable block \(e\). For \(x\in e\) the \emph{arm} \(A_x\) is the component of
+\(B_W(e)-e\) rooted at \(x\). It consists of \(x\) and all child trees in \(B_{W-1}(x)\)
+except the one toward \(e\). Indeed \(B_{W-1}(x)\) lies in \(B_W(e)\), and the branch
+through \(x\) has at most \(W-1\) steps after \(x\).
+
+The color determines the remaining histogram at cap \(u\). Counts below \(u+1\) are
+exact and cannot decrease, since the incidence toward \(e\) is nonexceptional. Every
+other count stays at least \(u\) after removing that incidence. Gluing
+rule~\ref{rule:children} therefore gives all \(A_x\) the same rank-\(u\) rooted type.
+A cap of \(u\) alone would fail to certify the extra occurrence.
 
 \subsection{Pointed transport}
 
@@ -579,34 +692,35 @@ erasable block.
 \end{lemma}
 
 \begin{proof}
-Suppose an edge between \((a,i)\) and \((c,j)\) has such a path through \(e\). Its ends are in
-different arms \(A_x,A_y\) at distances at most \(L\) from \(e\). For each target arm we may
-choose a representative of \(a\) with the same pointed arm type at rank \(v\), including the
-arm root. This uses one choice from rank \(u=v+1\). Do the same independently for \(c\). The
-depths are preserved, since the distances to the arm root are at most \(L-1\) and \(v\ge L\).
-All marks, including the appropriate domain bits, are preserved.
+Suppose an edge between \((a,i)\) and \((c,j)\) has such a path through \(e\). Its ends
+lie in different arms \(A_x,A_y\) within distance \(L\) of \(e\).
 
-For \emph{any} two distinct target arms, the resulting ordered pair in \(B_W(e)\) has the
-original rank-\(v\) type with \(e\) named. Pair the two pointed arms by role, then pair the
-other \(d-2\) arms by their common unpointed type, using rule~\ref{rule:children}. No
-simultaneous matching of both endpoints into a single arm is required. Each representative was
-chosen independently of the other target arm. The radius-\(R\) balls are contained in
-\(B_W(e)\), since \(L+R\le W\). Restriction costs at most \(R\) additional rank over \(q\),
-and \(v\ge q+R\). Lemma~\ref{lem:local} applies with the very same ambient sentences
-throughout. Thus the original edge answer holds on all these cross pairs.
+\emph{Fix representatives before pairing arms.} In each target arm choose a representative
+of \(a\) preserving the rank-\(v\) pointed type with the arm root named. This costs one
+choice from rank \(u=v+1\). Do the same independently for \(c\). All marks, including
+domain bits, are preserved. So are the depths, since the distances to the arm roots are
+at most \(L-1\) and \(v\ge L\).
 
-Choose \(b\) arms for the first role and another \(b\) for the second. A true answer gives a
-biclique of order \(b\) on selected copied vertices with distinct origins, a contradiction.
-The argument covers unequal endpoint depths and paths meeting several erasable blocks by using
-any one of them.
+For \emph{any} two distinct target arms, match the two pointed arms by role and the
+other \(d-2\) by their common unpointed type. Rule~\ref{rule:children} gives the original
+rank-\(v\) ordered pair type in \(B_W(e)\) with \(e\) named. We need not match both endpoints
+in one arm. Since \(L+R\le W\), both radius-\(R\) balls lie in \(B_W(e)\). Restriction
+costs at most \(R\) additional rank over \(q\), and \(v\ge q+R\). With the same ambient
+sentences throughout, Lemma~\ref{lem:local} gives the original edge answer on every
+cross pair.
+
+Choose \(b\) arms for the first role and \(b\) other arms for the second. The fixed
+representatives give a biclique of order \(b\) on selected copied vertices with distinct
+origins, a contradiction. The depths may differ, and if the path meets several erasable
+blocks we may use any one.
 \end{proof}
 
 \subsection{The far answer on a lost path}\label{sec:rare}
 
-A close pair can lose its short path when a block is discarded. We give two bounds for the
-possible discrepancy between the far table and the true edge bit on such a pair. The first
-uses only the far table and a degree cutoff. The second shows that under the full hypotheses
-the discrepancy vanishes.
+Suppose the first image belongs to \(\mathcal B_b\). If a selected pair of distinct
+origins loses a short path through an erasable block, its true bit is zero by
+Lemma~\ref{lem:transport}. A degree cutoff bounds the number of false positives using
+only the far table and selection bits. The full erasure criterion makes this number zero.
 
 Let \(A=T(q,1)\), and let \(B_L\) bound the number of vertices in any incidence radius-\(L\)
 ball. For maximum degree at most \(\Delta\) one can take
@@ -642,27 +756,28 @@ erasable block. This conclusion requires no degree cutoff.
 \end{lemma}
 
 \begin{proof}
-Let \(e\) be such a block. Take one endpoint of such a pair at distance \(j\),
-\(1\le j\le L\), from \(e\). Its rank-\(q\) singleton radius-\(R\) type occurs at that
-distance in every arm, by the one-point version of the transport in Lemma~\ref{lem:transport}.
-If \(j\le R\), we show the same for distance \(j+2\). Fix an arbitrary \(x\in e\) and take
-such an occurrence in an arm other than \(A_x\). The route through \(e\) has length \(j+1\)
-from \(x\) and is shortest, since a shorter route would also be inside \(B_W(e)\). The
-occurrence is in the child tree toward \(e\) in \(B_{W-1}(x)\). At \(x\) there is another
-child of the same rank-\(u\) rooted type, by nonexceptionality. Match the occurrence into that
-child by one choice, and interchange these two child trees in the comparison of the ball with
-itself, matching the others identically. Rule~\ref{rule:children} gives rank-\(v\) agreement
-with \(x\) and the occurrence distinguished. This preserves distance \(j+1\) to \(x\) and the
-radius-\(R\) singleton type, as \(j+1\le L\le v\), \(q+R\le v\) and \(j+1+R\le W-1\). In the
-tree \(B_W(e)\) the new point is in \(A_x\) at distance \(j+2\) from \(e\). All these
-distances from the centers are true ambient distances.
+Fix such a block \(e\) and one endpoint at distance \(j\), \(1\le j\le L\), from \(e\).
+By the one-point transport in Lemma~\ref{lem:transport}, its rank-\(q\) singleton
+radius-\(R\) type occurs at distance \(j\) in every arm.
 
-Repeat to get a distance in \([R+1,L]\) in every arm, since \(R\ge1\) and \(R+2\le L\). Each
-repetition uses the original unpointed child comparison anew. It needs only the same singleton
-type at its starting point. Do this for both roles. In distinct arms the new points are at
-distance \(>L\), since the tree route through \(e\) is that long and any path of length at
-most \(L\) would lie in \(B_W(e)\) by \(2L\le W\). A true far answer would now give the
-forbidden biclique on \(b+b\) arms.
+\emph{One step from \(j\) to \(j+2\).} Suppose \(j\le R\). Fix any \(x\in e\) and take
+an occurrence in an arm other than \(A_x\). Its path from \(x\) through \(e\) has length
+\(j+1\) and is shortest, since a shorter route would also lie in \(B_W(e)\). Thus the
+occurrence lies in the child tree toward \(e\) in \(B_{W-1}(x)\). At \(x\), nonexceptionality
+supplies another child of the same rank-\(u\) rooted type. Match the occurrence into
+that child by one choice. In comparing the ball with itself interchange these two child
+trees and match the others identically. Rule~\ref{rule:children} gives rank-\(v\)
+agreement with \(x\) and the occurrence distinguished. This preserves distance \(j+1\)
+to \(x\) and the radius-\(R\) singleton type, since \(j+1\le L\le v\), \(q+R\le v\)
+and \(j+1+R\le W-1\). In the tree \(B_W(e)\) the new point lies in \(A_x\) at distance
+\(j+2\) from \(e\). These distances from the centers are true ambient distances.
+
+\emph{Iteration.} Each step starts afresh from the original unpointed child comparison
+and needs only the singleton type. Since \(R\ge1\) and \(R+2\le L\), each role reaches
+a distance in \([R+1,L]\) in every arm. Points in distinct arms are now at distance
+\(>L\). Their tree route through \(e\) has length at least \(2R+2\), and any path of
+length at most \(L\) would lie in \(B_W(e)\) by \(2L\le W\). A true far answer gives
+the forbidden biclique on \(b+b\) arms.
 \end{proof}
 
 Lemma~\ref{lem:rare} only needs the far table, the selection bits and the degree bound. We
@@ -671,13 +786,12 @@ Lemma~\ref{lem:outward}.
 
 \section{Reconstruction from the retained blocks}\label{sec:decode}
 
-Fix \(z\in[0,m]\) integral and consider any collection of labeled families as above for which
-every marking leaves at least \(z\) erasable blocks. For a particular marking discard exactly
-\(z\) of them. Only the remaining blocks are named, by their actual subsets of \([n]\). Keep
-all points. Write \(H^-\) for the retained incidence graph, with retained blocks ordered
-lexicographically for indexing the record. We evaluate neither the first edge formula nor its
-global sentences on \(H^-\). The estimates of Section~\ref{sec:rare} account for paths lost in
-the deletion.
+Fix an integer \(z\in[0,m]\). Consider any collection of labeled families as above in
+which every marking leaves at least \(z\) erasable blocks. For a given marking discard
+exactly \(z\) of them, keeping all points. In the remaining incidence graph \(H^-\), name
+only the retained blocks by their subsets of \([n]\), ordered lexicographically.
+We use \(H^-\) to find paths. Both the first edge tests and their global sentences refer
+to the original graph. Section~\ref{sec:rare} accounts for paths lost in deletion.
 
 \begin{lemma}[Current sources]\label{lem:decode}
 Put \(D=\binom nd\). With a common degree bound \(\Delta\) in \eqref{eq:ball} and \(J\) as in
@@ -707,7 +821,9 @@ is recorded.
 precisely when the original path was short and the far bit is one. Their true answer is zero
 by Lemma~\ref{lem:transport}. Use one canonical orientation for an unordered pair.
 Lemma~\ref{lem:rare} bounds the length by \(J\), giving the last factor in \eqref{eq:cost}.
-Lemma~\ref{lem:outward} would allow the empty list.
+In fact Lemma~\ref{lem:outward} makes the list empty. Thus the bound with the last
+factor replaced by one holds without any degree hypothesis. We also prove the more
+conservative estimate \eqref{eq:cost} to separate the two arguments.
 \end{itemize}
 
 \smallskip
@@ -738,15 +854,17 @@ Equivalently one may attach representatives of the recorded types with capped mu
 The local table for the \emph{original} ambient data gives the answer.
 
 \smallskip
-\noindent\emph{All remaining pairs.}
-For a point alone, its original radius-\(R\) type follows from the full histogram at \(R\),
-lowered to cap \(q\), and its marks. Thus if there is no retained short path, use the far
-table on the two singleton types and set listed exceptions to zero. A genuinely far pair is
-correct by Lemma~\ref{lem:local}. Any other such pair with no retained short path lost a short
-path through a discarded block and is correctly set to zero. Same-origin answers were stored
-separately. This determines the entire selected intermediate graph on its named slots. The
-second marks and selections were recorded on those very slots, so the fixed second rule now
-has a unique result. If its size is \(n\) there are at most \(n!\) label assignments.
+\noindent\emph{Pairs without a retained short path.}
+Recover each original singleton radius-\(R\) type from the point's marks and its full
+histogram at \(R\), lowered to cap \(q\). For distinct origins consult the far table.
+If the pair was far originally, Lemma~\ref{lem:local} gives the correct answer.
+Otherwise the short path crossed a discarded block. Its true bit is zero, and the list
+tells us exactly which predictions to change from one to zero.
+
+Same-origin bits were stored separately. We now know the whole selected intermediate
+graph on its named slots, together with the second marks and selections on those slots.
+The fixed second rule has a unique result, with at most \(n!\) label assignments if
+its order is \(n\).
 
 \smallskip
 \noindent\emph{Size of the record.}
@@ -770,9 +888,8 @@ not require that erasing a block preserve the types used to certify any other er
 
 \section{Counting labeled shadows after pruning}\label{sec:sample}
 
-The source count requires many different shadows even after imposing a girth threshold. We
-sample an ordered list of blocks, remove short cycles, then bound the number of lists that can
-yield the same surviving family.
+We need a lower bound \emph{after} pruning. We sample an ordered list of blocks,
+remove short cycles, then bound how many lists yield the same surviving family.
 
 Fix the rules, the threshold \(b\), the block size \(d\) and the resulting type bounds. Fix an
 integer girth threshold \(g\ge4W+10\). For a positive integer \(t\), set
@@ -862,36 +979,50 @@ Thus the probability of more than \(h\) short cycles is at most \(Z_g/h\).
 
 \smallskip
 \noindent\emph{Pruning and counting preimages.}
-By \eqref{eq:sample} more than half the ordered samples meet all three requirements. For each,
-delete one position on each short cycle, taking the union of those positions, and pad to
-exactly \(h\) deletions. Fix any deterministic choices, for instance by position order.
-Deletion creates no cycle. Repeated blocks would make a four-cycle, so the \(m\) remaining
-blocks are distinct. Every coloring loses at most \(h\) monochromatic positions. For a given
-final marking use its colors from \eqref{eq:colors} in this simultaneous assertion. At most
-\(K_0 n\) further blocks have an exceptional incidence, proving \eqref{eq:erasable}.
+By \eqref{eq:sample} more than half the ordered samples meet all three requirements.
+Choose one position per short cycle, take their union and pad to exactly \(h\) deletions.
+Make the choices deterministic, for instance by position order. Deletion creates no cycle,
+and repeated blocks would make a four-cycle. Thus the \(m\) survivors are distinct.
 
-A given remaining family has at most \(\binom{m_0}h m!D^h\) ordered preimages. Choose the
-deleted positions, permute the retained blocks, and fill all deleted positions. Dividing the
-successful sample count by this bound proves \eqref{eq:pruned}, since labeled shadows recover
-their blocks by Section~\ref{sec:stable}. In particular the lower count concerns only the
-pruned, high-girth candidates.
+Now fix any marking of the survivors. Its point coloring from \eqref{eq:colors} was
+among the colorings tested on the full sample. Deletion costs at most \(h\) monochromatic
+positions, and at most \(K_0 n\) further blocks have an exceptional incidence. This proves
+\eqref{eq:erasable}.
+
+A surviving family has at most \(\binom{m_0}h m!D^h\) ordered preimages. Choose the deleted
+positions, permute the survivors and fill the deleted positions. Dividing the successful
+sample count by this bound gives \eqref{eq:pruned} for the pruned high-girth candidates,
+since labeled shadows recover their blocks by Section~\ref{sec:stable}.
 \end{proof}
 
 \section{Strict finite separation and diagonalization}\label{sec:diagonal}
 
-List all triples \((S_i,U_i,b_i)\) in the common format, including all positive copying
-factors and thresholds. Denote the two copying factors at stage \(i\) by \(k_i,\ell_i\). There
-are countably many, since vocabularies can be indexed by natural numbers, formulas are finite
-strings, and tags and thresholds are integers. One may repeat each triple infinitely often. At
-stage \(i\) take its two rules and threshold and use the preceding notation, suppressing the
-index. Let \(C=C_i\) and \(g_i^{\mathrm{later}}(n)\) come from Section~\ref{sec:forest} for
-this composition. Choose \(d\ge\max(4,2b)\), form all first-rule constants, and take the
-integer \(g\) at least
+Enumerate the triples of rules and thresholds in the common format. This can be
+done effectively by enumerating finite vocabularies, formulas and positive integers,
+symmetrizing edge tests syntactically. We allow loops at the intermediate step,
+including rules that set all diagonal bits to zero.
+
+At stage \(i\) combine the first \(i\) triples into a single triple
+\((S_i,U_i,b_i)\). Use the largest threshold and the largest copying factor
+in each role. To simulate any one of the finitely many alternatives in a role,
+rename their marks apart, use extra unary predicates constant on the input to
+choose a formula list, and leave excess slots unselected. The empty input gives
+only the empty output. No compatibility check between the two choices is needed.
+For each earlier alternative with threshold \(b\), we have
+\(\mathcal B_b\subseteq\mathcal B_{b_i}\). Thus excluding the combined image
+excludes every one of the first \(i\) images, on every source class.
+
+Write \(k_i,\ell_i\) for the combined copying factors.
+Suppress the index \(i\) for the current parameters. Section~\ref{sec:forest}
+gives the constant \(C=C_i^*\) of Lemma~\ref{lem:effective} and the threshold
+\(g_i^{\mathrm{later}}(n)\) for this composition. Choose
+\(d\ge\max(4,2b)\), form all first-rule constants, then take the integer \(g\) at least
 \[
     4W+10,\qquad i,\qquad
     g_j^{\mathrm{later}}(n_j)\quad( j<i).
 \]
-These are finitely many fixed numbers. In particular \(C\) is fixed before choosing \(t\).
+Only earlier orders enter this finite list of thresholds. In particular \(C\) and \(g\)
+are fixed before \(t\), and \(t\) before the current order \(n\).
 
 \subsection{Making the bounds simultaneous}
 
@@ -941,8 +1072,9 @@ first inequality take \(w=2^j\) with \(j\) large. Then \(2^j-(2L+1)j\) grows wit
 since its successive increments are \(2^j-(2L+1)\), eventually at least one. All lower
 thresholds in \eqref{eq:size} are fixed at this point.
 
-For \eqref{eq:pruned}, use \(D\ge(n/d)^d\), since \((n-j)/(d-j)\ge n/d\) in each factor of the
-binomial product. Also \(\binom{tn}h\le2^{tn}\) and \(m!\le(tn)^m\). Thus
+\emph{Pruned candidates.} In \eqref{eq:pruned} use \(D\ge(n/d)^d\), since
+\((n-j)/(d-j)\ge n/d\) in each factor of the binomial product. Also
+\(\binom{tn}h\le2^{tn}\) and \(m!\le(tn)^m\). Thus
 \begin{equation}\label{eq:lower}
   \begin{aligned}
     \log_2 N_*
@@ -953,9 +1085,9 @@ binomial product. Also \(\binom{tn}h\le2^{tn}\) and \(m!\le(tn)^m\). Thus
 Here \(hw\le n\) because \(w\le2^{w/2}\) for even \(w\ge4\), starting at equality and doubling
 the right side every two steps.
 
-For \eqref{eq:cost} put \(r=\tau n\). By \eqref{eq:size}, \(2r\le D\). The binomial
-coefficients are nondecreasing up to \(r\) by their consecutive ratios. From
-\eqref{eq:binomial}, \(D\le n^d\), \(r\ge n\) and \(r+1\le 2^r\),
+\emph{Current sources.} In \eqref{eq:cost} put \(r=\tau n\). By \eqref{eq:size},
+\(2r\le D\). Consecutive ratios show that the binomial coefficients are nondecreasing
+up to \(r\). From \eqref{eq:binomial}, \(D\le n^d\), \(r\ge n\) and \(r+1\le 2^r\),
 \[
     \sum_{j=0}^r\binom Dj
     \le(r+1)(eD/r)^r\le 2^{r((d-1)w+3)}.
@@ -969,9 +1101,18 @@ since \(B_L\le(L+1)w^L\). Finally \(n!\le 2^{nw}\) and \(1+n+dm\le(2+dt)n\). We 
 \begin{equation}\label{eq:upper}
     \log_2 F(n,m,z)\le(1+(d-1)\tau)n w+E_1 n.
 \end{equation}
-By \eqref{eq:errors} the lower bound \eqref{eq:lower} exceeds each of \eqref{eq:upper} and
-\(C n(w+1)\) by more than \(2n\). Since \(2\cdot 2^{-2n}<1\), this gives the strict finite
-inequality
+
+\emph{Both exclusions together.} Subtract the bound in \eqref{eq:upper} and the forest
+bound \(C n(w+1)\) in turn from the lower bound in \eqref{eq:lower}. After division by
+\(n\), the two differences are
+\[
+    ((d-1)\rho-1)w-E_0-E_1
+    \qquad\text{and}\qquad
+    ((d-1)t-C)w-E_0-C .
+\]
+Each exceeds \(2\) by \eqref{eq:errors}. Hence both logarithmic gaps exceed \(2n\),
+and each upper count is less than \(2^{-2n}N_*\). Since \(2\cdot 2^{-2n}<1\), we obtain
+the strict finite inequality
 \begin{equation}\label{eq:strict}
     N_*>F(n,m,z)+2^{C n\log_2(2n)} .
 \end{equation}
@@ -979,29 +1120,43 @@ The lower bound in this comparison counts the pruned candidates of Lemma~\ref{le
 
 \subsection{Choosing the witness}
 
-Use \(n_i=n\) and the eligible families of Section~\ref{sec:sample} at this stage. From their
-labeled shadows exclude the following two sets of labeled graphs on \([n_i]\).
+Set \(n_i=n\). Before choosing \(G_i\), exclude two sets of labeled graphs on \([n_i]\)
+from the eligible shadows of Section~\ref{sec:sample}.
 
 \begin{enumerate}
-\item Exclude every result of \(U_i\) on a \(\mathcal B_{b_i}\) output of \(S_i\) on
-\emph{any} eligible current shadow. Lemma~\ref{lem:decode} counts the union over inputs and
-markings. Permuting input labels causes no new possibilities, since marks and choices
-transport by that permutation and all output labels were allowed.
-\item Exclude every result of the composed rule on shadows of \emph{any} incidence source with
-girth \(>g_i^{\mathrm{later}}(n_i)\), even dropping the intermediate restriction.
-Lemma~\ref{lem:forest} counts this whole set at once.
+\item \emph{Current sources.} Exclude every result of \(U_i\) on a \(\mathcal B_{b_i}\)
+output of \(S_i\) on \emph{any} eligible current shadow. Lemma~\ref{lem:decode} counts
+the union over all inputs and markings. Input permutations transport marks and choices,
+and all output labelings were counted.
+\item \emph{Potential later sources.} Exclude the entire list of
+Lemma~\ref{lem:effective}, using all label permutations. It covers the composition on
+shadows of \emph{any} incidence source of girth \(>g_i^{\mathrm{later}}(n_i)\), even
+without the intermediate restriction.
 \end{enumerate}
 
-By \eqref{eq:strict} some candidate \(G_i\) remains. Only the chosen \(G_i\) is needed in
-\(\mathcal C_0\). Every earlier source has fewer than \(n_i/(k_i\ell_i)\) vertices by
-\eqref{eq:size}, so even copying twice cannot produce \(G_i\). The chosen current source was
-covered in set 1. Every future source has incidence girth above the threshold of set 2 by the
-construction of its \(g\). The exclusions are invariant under output relabeling. Thus \(G_i\)
-is missed up to isomorphism using \emph{any} source of the finished class at this triple.
+By \eqref{eq:strict} some candidate \(G_i\) remains. Choose the first in lexicographic
+order of adjacency strings. All size tests in \eqref{eq:choose-t}--\eqref{eq:errors}
+use integer or rational arithmetic. We can take the first admissible parameters in
+the indicated order, using the recursive upper bounds for the sentence counts.
+Eligibility and the first exclusion are finite searches over block families,
+marks and selections. The second exclusion is computable even though the possible
+sources have unbounded order. This computes \(G_i\) without any efficiency claim.
+Both exclusions are invariant under output relabeling. Now fix \(i\)
+and consider any source \(G_j\) in the finished class.
 
-This proves \eqref{eq:miss} for the whole list. Girth tends to infinity, so
-Section~\ref{sec:stable} proves stability and the two exclusions. Section~\ref{sec:height}
-will give attainment of order three.
+\begin{itemize}
+\item If \(j<i\), then \(G_j\) has fewer than \(n_i/(k_i\ell_i)\) vertices by
+\eqref{eq:size}. Even two copying steps cannot produce \(G_i\).
+\item If \(j=i\), the first exclusion applies because \(G_i\) itself is an eligible shadow.
+\item If \(j>i\), the choice of \(g\) at stage \(j\) forces incidence girth
+\(>g_i^{\mathrm{later}}(n_i)\), so the second exclusion covers \(G_j\).
+\end{itemize}
+
+Thus the triple in position \(r\) of the original enumeration misses every \(G_i\)
+with \(i\ge r\), up to isomorphism, from every source. This proves the finiteness
+assertion and \eqref{eq:miss}. Since \(g\ge i\), the girths tend to
+infinity. Section~\ref{sec:stable} gives stability and excludes half-graphs of order four
+and co-matchings of order three. Section~\ref{sec:height} proves attainment of height three.
 
 Let \(\mathcal C\) consist of all induced subgraphs of members of \(\mathcal C_0\). This class
 is transduced from \(\mathcal C_0\) by a single selection mark, and contains \(\mathcal C_0\).
@@ -1013,7 +1168,34 @@ selection works in the one-way incidence interpretation.
 In fact \(\mathcal C\) and \(\mathcal C_0\) are transduction-equivalent, so their principal
 properties agree. This gives exactly the same obstruction for the hereditary closure.
 
-\section{The height boundary for incidence shadows}\label{sec:height}
+\subsection{Subsequences}
+
+\begin{corollary}\label{cor:subsequences}
+For infinite sets \(I,J\) of positive integers put
+\(\mathcal C_I=\{G_i:i\in I\}\). No \(\mathcal C_I\) is transduction-equivalent
+to a weakly sparse class, and
+\[
+    \mathcal C_I\preceq\mathcal C_J
+    \quad\Longleftrightarrow\quad I\setminus J\text{ is finite}.
+\]
+Both assertions hold for their hereditary closures as well.
+\end{corollary}
+
+\begin{proof}
+The finiteness assertion for \(\mathcal C_0\) rules out a sparse equivalence
+on any infinite subsequence. For any fixed transduction \(T\), consider the
+triple consisting of the identity, \(T\) and threshold one. Although the identity
+need not pass the threshold, the earlier-source size bound and the later-source
+exclusion use no intermediate restriction. Once the triple is included, they
+rule out \(G_i\) as a \(T\)-output of every \(G_j\) with \(j\ne i\).
+This proves necessity. Conversely, combine the identity with a finite choice of
+rules for the exceptional targets. Each fixed graph can be produced from any
+sufficiently large input by marking its vertices individually and prescribing
+the edges between marks. Finally, each subsequence is equivalent to its hereditary
+closure by induced selection.
+\end{proof}
+
+\section{The height boundary}\label{sec:height}
 
 \subsection{Attainment of height three}
 
@@ -1040,7 +1222,186 @@ with property \eqref{eq:property}, satisfies condition~1 and fails condition~2 o
 conjecture.
 \end{proof}
 
-\subsection{A positive result at height at most two}
+\subsection{All graphs of height at most two}
+
+We now drop the assumption that the graph is a shadow. For a bipartite
+relation of height at most two, merging identical rows and identical columns
+leaves every component containing a four-cycle complete bipartite minus a
+matching \cite[Section~8, \emph{Twin reduction at height two}]{PW}. In a
+general graph the rows and columns come from the same vertex set, and a
+half-graph must use disjoint lists. We work with a larger biclique and
+account for edges within both lists.
+
+Call two vertices
+\emph{twins} if every vertex other than the two has the same adjacency to both.
+For distinct vertices this FO condition is equivalent to their transposition
+being an automorphism. Conjugating one such transposition by another proves
+transitivity. Each equivalence class induces a clique or an
+independent set and has uniform adjacency to each other class.
+
+\begin{lemma}\label{lem:nearcomplete}
+Let \(G\) have height at most two. Suppose disjoint sets \(A,B\) are completely
+joined and no two vertices within either set are twins in \(G\),
+with \(|A|\ge3\) and \(|B|\ge4\). Every vertex \(v\) with a neighbor in \(B\)
+misses at most one vertex of \(B\setminus\{v\}\).
+\end{lemma}
+
+\begin{proof}
+First fix \(Y\subseteq B\). For a vertex \(v\) outside \(Y\) having both a
+neighbor and a nonneighbor in \(Y\), put \(D_v=Y\setminus N(v)\), where \(N(v)\)
+is its open neighborhood. We claim that any two such sets are equal or disjoint.
+
+Suppose otherwise. Choose \(v,w\) outside \(Y\), necessarily outside \(A\),
+and \(y_0\in D_v\cap D_w\), \(y_1\in D_w\setminus D_v\), interchanging
+\(v,w\) if needed. Suppose \(p\notin\{v,w\}\) distinguishes two vertices
+\(a,a'\in A\), seeing \(a\) and missing \(a'\), with \(p\notin\{a,a'\}\).
+Such a witness lies outside \(B\) and need not be a representative.
+Then \(v\) sees \(p\), since otherwise rows \(a,a',v\) against columns
+\(p,y_0,y_1\) give a half-graph of order three. Likewise \(w\) sees \(p\),
+using a neighbor of \(w\) in \(Y\) in place of \(y_1\). But now rows
+\(a,v,w\) against columns \(y_0,y_1,p\) give that forbidden pattern.
+
+Thus only \(v,w\) can distinguish vertices of \(A\). The adjacency patterns
+on \(v,w\) must all be distinct, since the vertices of \(A\) are pairwise
+nontwins. Write \(a_{ij}\) for a vertex of pattern \(ij\). Patterns \(11,00\)
+cannot occur together. With a third pattern they give a half-graph on columns
+\(w,v,y_0\) or \(v,w,y_0\). This proves the claim for any first side of size
+at least four, regardless of the size of the second side. Neither \(v\) nor \(w\)
+lies in \(B\), since one constant bit would leave at most two patterns. Two
+triples remain.
+\begin{itemize}
+\item For \(00,10,01\), the missed sets of \(v,w\) on \(A\) overlap and
+differ. Interchange the two sides and apply the case just proved with first
+side \(B\).
+\item For \(11,10,01\), the three vertices form a clique or an independent
+set, since none distinguishes the other two. In the clique case use rows
+\(a_{11},a_{10},y_0\) and columns \(w,v,a_{01}\). In the independent case
+\(vw\) is forced by rows \(a_{11},a_{10},v\) against \(w,y_0,y_1\).
+Then rows \(y_1,w,a_{11}\) against \(a_{10},a_{01},v\) give the forbidden
+half-graph.
+\end{itemize}
+This proves the claim.
+
+Suppose \(v\) sees some point of \(B\) and misses at least two others,
+excluding itself. Choose two missed points \(c,d\). If \(v\) has a unique
+neighbor in \(B\), choose \(c,d\) agreeing on adjacency to that neighbor
+whenever possible. Some \(w\notin\{c,d\}\) distinguishes them, seeing \(c\)
+and missing \(d\), say. If \(v\) still has a neighbor in \(Y=B\setminus\{v,w\}\),
+then \(D_v\) contains both \(c,d\) and \(D_w\) contains only \(d\) of the
+two, contradicting the claim.
+
+Otherwise \(w\) is the sole neighbor. There can be at most two missed points,
+since among three we could have chosen two agreeing on \(w\). Hence
+\(B=\{v,w,c,d\}\). Take a witness \(p\) seeing \(a\in A\) and missing
+\(a'\in A\), distinct from both. It lies outside \(B\). Rows \(a,a',v\)
+against \(p,d,w\) force \(vp\), and rows \(a,a',w\) against \(p,d,c\)
+force \(wp\). But now rows \(a,w,v\) against \(d,c,p\) give the forbidden
+half-graph.
+\end{proof}
+
+The second side cannot be reduced to three in this lemma. Take a six-clique
+partitioned into three pairs. Add adjacent vertices \(v,w\) seeing respectively
+just the first and just the second pair in the clique. Put one vertex from
+each pair on each side. Within either side all three vertices are distinguished,
+but \(v\) misses two on the second side. In a half-graph of order three,
+if the last row were in the clique, its two missed columns would have to be
+\(v,w\), which have no common neighbor. The same reasoning applies to the
+first column. Yet \(v,w\) cannot be the last row and first column since they
+are adjacent. This example uses twins across the two sides.
+
+\begin{theorem}\label{thm:two}
+Every class of simple graphs of height at most two is transduction-equivalent
+to a subclass of \(\mathcal B_4\) by rules without copying.
+\end{theorem}
+
+\begin{proof}
+In a graph \(G\) of the class, choose one representative per twin class and let
+\(Q\) be the graph they induce. All distinctions in Lemma~\ref{lem:nearcomplete} are made in \(G\),
+even when the sets of representatives are chosen in \(Q\).
+
+\emph{Components containing a large biclique.}
+Take a biclique \(A,B\) of order four in \(Q\). We show that its component
+is a clique or a complete bipartite graph, in each case with a matching removed.
+
+\emph{Both sides independent.}
+Let \(X\) consist of the vertices of \(Q\) with a neighbor in \(B\), and \(Y\)
+of those with a neighbor in \(A\). For \(x\in X\setminus A\) we have \(x\notin B\)
+and \(|B\cap N(x)|\ge3\) by Lemma~\ref{lem:nearcomplete}. Apply the lemma
+to \(B\cap N(x),A\cup\{x\}\). Every neighbor of \(x\) in \(Q\) sees a vertex
+of \(A\), and therefore lies in \(Y\). In particular none lies in \(A\), so
+\(x\notin Y\). For \(x\in A\) the same conclusions are immediate. By symmetry
+all neighbors of \(Y\) lie in \(X\), giving a bipartition of the component.
+
+Suppose \(x\in X\) misses distinct \(y,z\in Y\). If \(y,z\) have three common
+neighbors in \(A\), apply the lemma with those three on the first side and
+\(B\cup\{y,z\}\) on the second, contradicting the choice of \(x\). Otherwise
+\(y,z\) each miss one vertex of \(A\), and these vertices differ.
+In particular \(y,z\notin B\). Choose \(a\in A\) seeing both, \(a'\in A\)
+seeing just \(y\), and \(b\in B\) seeing \(x\). Rows \(a,a',x\) against
+columns \(z,y,b\) give a half-graph of order three. By symmetry the missing
+cross edges form a matching.
+
+\emph{An edge within one side.}
+Suppose \(B\) has an internal edge. By the lemma each nonisolated vertex
+inside \(B\) has at least two neighbors there. Thus \(B\) induces either
+a triangle and an isolated vertex or a four-clique minus a matching.
+In either case two vertices \(b,b'\) are twins within \(B\) and have a
+common neighbor \(q\in B\). Some \(p\) outside \(A\cup B\) sees \(b\)
+and misses \(b'\). If \(a\) were isolated inside \(A\), choose another
+\(a'\in A\). Rows \(b,b',a\) against \(p,a',q\) force \(ap\).
+But \(p\) sees at least three vertices of \(B\). Apply the lemma to
+\(B\cap N(p),A\cup\{p\}\) at \(a\), which misses the other three vertices
+of \(A\). This is legitimate even for \(p\) outside \(Q\), since \(p\)
+differs from every vertex of \(A\) on \(b'\). Hence \(A\) has no isolated
+vertex. Interchanging sides gives the same for \(B\).
+
+Consequently \(A\cup B\) induces an eight-clique minus a matching. Partition
+these eight vertices into four pairs, keeping each missing pair together.
+Any two pairs are completely joined to the other two. A vertex of \(Q\) outside the
+eight with a neighbor among them sees at least three vertices in the union
+of the neighbor's pair with any other pair, by the lemma. It therefore sees
+a vertex in every pair. Applying the lemma to every division into two pairs
+on each side shows that it misses at most one of the eight vertices.
+For such a vertex \(x\), take three of its neighbors on one side and adjoin
+\(x\) to the other side. The lemma shows that every neighbor of \(x\) in \(Q\)
+also sees one of the eight. This accounts for the whole component.
+
+If a vertex of the component misses two others \(y,z\), each of \(y,z\)
+sees all vertices of at least three pairs, excluding its own pair if present.
+Choose two pairs they both see entirely. With these as first side, and
+the other two pairs together with \(y,z\) as second side, the lemma gives
+a contradiction. Thus the missing edges again form a matching.
+
+\emph{Encoding and recovery.}
+Mark the representatives, the components just described, their kind and, in
+the bipartite case, their sides. Choose one marked hub in each such component.
+In the bipartite case two vertices on the same side have a common
+neighbor, and a missing cross pair is linked by a three-edge
+path. In the clique case two nonadjacent vertices have a common neighbor.
+For representatives in the marked components, membership in the same component
+is therefore tested by distance at most three inside \(Q\).
+
+Replace each marked component by the star at its hub together with the missing
+matching on the nonhub vertices. Here only cross pairs count as missing in the
+bipartite case. Leave all other components of \(Q\) unchanged. Attach each
+nonrepresentative as a leaf to its representative. These operations are FO
+with the indicated marks. A star with a matching on its leaves has no four-cycle,
+and the unchanged components exclude \(K_{4,4}\). Adding leaves preserves this
+exclusion.
+
+For the inverse rule supply the marks again, together with a bit identifying
+any vertex matched to its hub by a missing pair and a bit for clique twin
+classes. In a marked component each representative belongs to the star of
+its unique adjacent hub, or is the hub itself. Among nonhubs the extra edges
+record precisely the missing pairs. The hub bit handles the remaining pairs,
+so the kind and side marks recover that component. Elsewhere read the edges
+of \(Q\) directly. Each leaf outside \(Q\) has a unique representative as
+owner. For distinct owners read their recovered adjacency, and for equal owners
+read the clique bit. All choices use a fixed finite palette. Taking just the
+encodings from valid choices gives the required intermediate class.
+\end{proof}
+
+\subsection{A smaller threshold for incidence shadows}
 
 \begin{proposition}\label{prop:lower}
 Let \(\mathcal A\) be any class of induced subgraphs of shadows of incidence girth greater
@@ -1069,8 +1430,14 @@ neighborhoods. This gives the positive direction with no copying for this lower-
 subfamily. Only valid representative choices need to be included in the intermediate class.
 \end{proof}
 
-The height boundary therefore concerns this family of shadows and their induced subgraphs. The
-positive argument uses the specific structure of their short cycles.
+Thus height three is the least height at which a class can fail to have a weakly
+sparse representative. The sharper threshold \(b=2\) for lower-height shadows
+uses their short cycles. To see that \(b=1\) is impossible in general even here,
+select consecutive points from chains of three-point blocks. This gives paths of
+unbounded order, which a fixed rule on edgeless graphs cannot recover. Among sufficiently
+many output vertices three share a tag and all origin marks, including the
+selection vector. Cycling the three distinct origins induces an automorphism of
+order three on the output, whereas a path has at most two automorphisms.
 
 \appendix
 \section{Scope and order of quantifiers}\label{app:quantifiers}
@@ -1079,15 +1446,21 @@ positive argument uses the specific structure of their short cycles.
 
 For the statement and conventions in Section~\ref{sec:intro} we use the introductions and
 Section~2 of the first arXiv version and the LICS paper \cite{MSpre,MSlics}, together with the
-earlier formulation in \cite{BNOS}. The literature check covered transduction equivalence,
-weak sparsity, sparsifiability, stable classes, the property formulation and the conjecture
-numbers. Two nearby questions differ in their conclusions or hypotheses. The
-existential-positive formulation identified as Conjecture~1.6 in the abstract of
-\cite{existential} has a one-way preimage conclusion. The abstract of \cite{reversal} concerns
-efficient reversal under additional structural hypotheses. Neither abstract states the
-universal property refinement. The search identified no matching settlement and cannot
-establish priority. These references locate the question. The reduction in
-Section~\ref{sec:reduction} and all subsequent arguments proceed from definitions.
+earlier formulation in \cite{BNOS}. The one-way questions are
+\cite[Conjectures~1.2 and~1.6]{MSpre}, numbered 2 and 6 in \cite{MSlics}.
+The FO result in \cite[Theorem~1]{PW} and the EP characterization stated in
+\cite[Theorem~1.1]{existential} both allow the host to be chosen without the
+inheritance requirement. Our incidence graphs give the corresponding representations
+directly, including the reflexive case in Corollary~\ref{cor:ep}.
+
+There is also a positive result with inheritance under a stronger hypothesis.
+Dreier, Gajarsk\'y and Pilipczuk \cite[Theorem~1]{reversal} assume monadic stability
+and inherently linear neighborhood complexity, meaning linear neighborhood
+complexity in every fixed transduction image. They obtain a bounded-expansion
+class transducible from the input class, an \(O(n^4)\)-time encoding and a fixed
+FO interpretation back. A bounded-expansion class is weakly sparse already by
+the density bound on its subgraphs. Thus the extra hypothesis rules out our
+witness. The separation proof uses none of these external results.
 
 \subsection{One-way representations and selection}
 
@@ -1099,6 +1472,15 @@ that creates one new object per clique or per profile and later uses a singleton
 not supply the required first transduction. Even the size comparison \(n+m>kn\) would rule out
 only that particular encoding on that particular input. The count rules out all permitted
 encodings together.
+
+Allowing pairs modulo a definable equivalence relation would change the answer
+for this witness. Name a point by \((x,x)\) and a block by an ordered edge
+\((x,y)\). The block consists of \(x,y\) and their common neighbors by
+Section~\ref{sec:stable}. Identify two block names when these sets coincide
+and use membership for incidence. This FO interpretation with a quotient
+recovers the incidence graph. On an induced subgraph it retains the selected
+points and precisely the blocks meeting them in at least two points, which
+still suffice for the common-block decoder.
 
 A quantified witness in the first rule can be a vertex that will later be dropped. Restricting
 first-rule quantifiers to the chosen domain gives a different operation. For example, select
@@ -1314,8 +1696,9 @@ clique have exterior neighbors, those two neighbors and four clique vertices alr
 the order-three half-graph. In its absence all but at most one point on each such clique have
 equal closed neighborhoods. Hence keeping one representative per closed-neighborhood class
 removes all four-cycles, and leaves encode the discarded twins. The separating class attains
-order three, and excludes co-matchings of order three as well. The sharpness statement here is
-restricted to shadows of incidence girth greater than eight and their induced subgraphs.
+order three, and excludes co-matchings of order three as well.
+Theorem~\ref{thm:two} gives the same height boundary for general graph classes,
+with a different biclique bound in the positive direction.
 
 The finite test uses the three blocks
 \[
@@ -1452,25 +1835,26 @@ proved acyclic for the entire induced union, including every edge between balls.
 \section{Scope of the finite checks}\label{app:finite}
 
 The accompanying standard-library Python program \texttt{verify.py} tests finite instances of
-the preceding arguments. The locality test recovers the sets of atomic one-point extensions
-for \(18{,}589\) ordered tuples, including the three packing cutoffs for a pair. The two-step
-copying test examines \(120{,}930\) domain choices. Further tests cover \(447\) marked
-crossing cases, path reconstruction, the simultaneous deletion in
-Appendix~\ref{app:collision}, and the two forest collisions obtained by suppressing the
-ambient bit.
+the preceding arguments. It reconstructs atomic one-point extensions using the ambient
+packing tests and compares successive copying operations with their pullback to named
+slots. Other tests check marked crossings and reconstruction along retained paths.
+The simultaneous deletion in Appendix~\ref{app:collision} isolates the need for
+original histograms, and the forest examples in Appendix~\ref{app:records} isolate
+the need for the ambient bit.
 
 The pruning test enumerates ordered samples and bounds the fibers of the deletion map.
 Separate exact arithmetic tests use the pruned lower count and both upper counts. The height
-test examines every induced subgraph of the ten-point example. These checks illustrate the
+test examines every induced subgraph of the ten-point example and its reflexive decoding.
+Other tests check the mixed-neighborhood argument in Lemma~\ref{lem:nearcomplete}
+and the star encoding for both kinds of dense component. These checks illustrate the
 finite mechanisms used in the proof. The existence of admissible sizes and the assertions over
 all rules and all sources follow from the mathematical argument.
 
 The counterexamples to shortened records concern weaker hypotheses. In the matching example
 the original histograms are missing, and in the five-point example the discarded block has
 exceptional incidences. Neither yields different labeled answers from a common complete
-record. The separation is existential and gives no efficient procedure for computing the
-diagonal class. The finite checks provide neither independent peer review nor formal
-verification.
+record. The finite search in Section~\ref{sec:diagonal} establishes computability.
+The program does not construct the diagonal sequence or provide a formal verification.
 
 \section*{Author contributions and AI disclosure}
 Qian Peng and Peiwei Wu conceived the research program, shaped the mathematical framework and proof strategy, reviewed and revised the manuscript, and take responsibility for the content of the paper. AI assistants (Antigravity and Codex) contributed to proof exploration, verification scripting, and manuscript drafting.
@@ -1489,7 +1873,7 @@ HTML Proposition~81(2), PDF/LMCS Proposition~21.15(2).
 Nikolas M\"ahlmann and Sebastian Siebertz.
 \emph{Existential Positive Transductions of Sparse Graphs}.
 \href{https://arxiv.org/html/2601.15890v1}{arXiv:2601.15890v1} (2026).
-Introduction, Conjecture~1.3, and Section~2.
+Introduction, Conjectures~1.2, 1.3, 1.6 and 1.7, and Section~2.
 
 \bibitem{MSlics}
 Nikolas M\"ahlmann and Sebastian Siebertz.
@@ -1497,7 +1881,7 @@ Nikolas M\"ahlmann and Sebastian Siebertz.
 In \emph{41st Annual Symposium on Logic in Computer Science (LICS 2026)},
 LIPIcs \textbf{380}, article~67 (2026).
 \href{https://doi.org/10.4230/LIPIcs.LICS.2026.67}{doi:10.4230/LIPIcs.LICS.2026.67}.
-Introduction, Conjecture~3, and Section~2.
+Introduction, Conjectures~2, 3, 6 and 7, and Section~2.
 
 \bibitem{existential}
 Linh V.~H.~Le.
@@ -1507,12 +1891,14 @@ Linh V.~H.~Le.
 \bibitem{reversal}
 Jan Dreier, Jakub Gajarsk\'{y} and Micha{\l} Pilipczuk.
 \emph{Efficient reversal of transductions of sparse graph classes}.
+In \emph{58th Annual ACM Symposium on Theory of Computing (STOC 2026)},
+pp.~1180--1191. \href{https://doi.org/10.1145/3798129.3800829}{doi:10.1145/3798129.3800829}.
 \href{https://arxiv.org/abs/2601.14906v1}{arXiv:2601.14906v1} (2026).
 
 \bibitem{PW}
 Qian Peng and Peiwei Wu.
 \emph{Sparsification of Monadically Stable Graph Classes by First-Order Transductions}.
-Zenodo, v1.0.0 (2026).
+Zenodo (2026).
 \href{https://doi.org/10.5281/zenodo.25781701}{doi:10.5281/zenodo.25781701}.
 
 \end{thebibliography}

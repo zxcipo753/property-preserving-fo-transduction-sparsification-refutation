@@ -608,12 +608,12 @@ def copied_gluing(data):
     print("Copied gluing:", forced, "marked crossing tests,", used, "star edges restored")
 
 
-def compressed_arms():
+def compressed_arms(R=2):
     # Exact finite tree stored by recursively shared subtrees. Center E is
     # a four-point block. Each internal X has u more E children and one
     # mixed block M with three distinguishable leaves. The tree ends at
     # point depth W+1. No large tree is expanded into its individual nodes.
-    R, q, k, ell = 2, 1, 3, 2
+    q, k, ell = 1, 3, 2
     L = 2 * R + 1
     W = 4 * L + 10
     u = q + R + L + 3
@@ -666,11 +666,16 @@ def compressed_arms():
         paths = sorted(set(paths) | more)
     paths = [p for p in paths if p[-1] in labels and len(p) <= L]
 
+    steps = set()
+
+    @lru_cache(None)
     def push(path):
+        start = len(path)
         while len(path) <= R:
             longer = ('X', 'E') + path
             assert singleton(longer, R) == singleton(path, R)
             path = longer
+        steps.add((len(path) - start) // 2)
         assert R < len(path) <= L
         return path
 
@@ -689,7 +694,7 @@ def compressed_arms():
                     assert (m, n) == (r, s)
                     assert len(f) + len(h) <= L < len(push(f)) + len(push(h))
                 tests += 1
-    assert tests > 0
+    assert tests > 0 and max(steps) == (R + 1) // 2
     print("Full-cap tree:", sizes[center], "vertices represented,", tests, "far transports")
 
 
@@ -1010,8 +1015,6 @@ def cap_arithmetic():
     print("Histogram: all cap subtractions passed, smaller-cap collisions reproduced")
 
 
-
-
 def simultaneous_erasure():
     # Appendix B, simultaneous deletions. The matching test has rank two
     # on the incidence graph after common-block substitution.
@@ -1030,7 +1033,11 @@ def simultaneous_erasure():
     # Exact marked rooted-tree isomorphism IDs, not hash digests.
     index = {}
     def node(color, children=()):
-        descriptor = (color, tuple(sorted((v, count) for v, count in children if count)))
+        totals = Counter()
+        for v, count in children:
+            if count:
+                totals[v] += count
+        descriptor = (color, tuple(sorted(totals.items())))
         return index.setdefault(descriptor, len(index))
     yellow, other = node("yellow"), node("other")
     red, pure, mixed = [node("red")], [node("block")], [node("block")]
@@ -1038,14 +1045,13 @@ def simultaneous_erasure():
         mixed.append(node("block", [(yellow, 1), (other, 2)]))
         pure.append(node("block", [(red[depth - 1], 3)]))
         red.append(node("red", [(pure[depth - 1], u), (mixed[depth - 1], 1)]))
+    assert pure[0] == mixed[0]
+    assert red[1] == node("red", [(pure[0], u + 1)])
     # At each point of a central pure block, deleting the parent
     # direction leaves u pure children and one mixed child.
     root_without_one = node("red", [(pure[W - 4], u), (mixed[W - 4], 1)])
     assert root_without_one == red[W - 3]
-    # Combine equal exact child IDs before comparing the multiset.
-    def packed(color, ids):
-        return node(color, Counter(ids).items())
-    toward_root = packed("block", [root_without_one, red[W - 3], red[W - 3]])
+    toward_root = node("block", [(root_without_one, 1), (red[W - 3], 2)])
     assert toward_root == pure[W - 2]
     at_root = Counter({pure[W - 2]: u + 1, mixed[W - 2]: 1})
     at_child = Counter({pure[W - 2]: u, mixed[W - 2]: 1})
@@ -1092,6 +1098,14 @@ def height_boundary():
     # Exhaust all induced subgraphs and all disjoint role choices.
     blocks = [(0, 1, 2, 3), (0, 4, 5, 6), (1, 7, 8, 9)]
     full = make_graph(range(10), (e for block in blocks for e in combinations(block, 2)))
+    # Reflexive incidence host with a separate predicate for block vertices.
+    block_ids = set(range(10, 10 + len(blocks)))
+    host = make_graph(range(10 + len(blocks)),
+                      ((10 + i, x) for i, block in enumerate(blocks) for x in block))
+    for x in host:
+        host[x].add(x)
+    reflexive = {x: {y for y in full if y in host[x] or host[x] & host[y] & block_ids}
+                 for x in full}
     counts = Counter()
 
     def has_board(g, size, comatching=False):
@@ -1111,6 +1125,14 @@ def height_boundary():
     for mask in range(1 << len(full)):
         vertices = subset(range(len(full)), mask)
         g = {v: full[v] & vertices for v in vertices}
+        assert all(reflexive[x] & vertices == g[x] | {x} for x in vertices)
+        # In the separate tuple model, both orientations of every edge
+        # name the same block via their common neighbors.
+        names = {frozenset({x, y} | (g[x] & g[y])) for x in g for y in g[x]}
+        traces = {frozenset(b) & vertices for b in blocks}
+        assert names == {b for b in traces if len(b) >= 2}
+        assert all((y in g[x]) == any(x in b and y in b for b in names)
+                   for x, y in combinations(vertices, 2))
         assert not has_board(g, 4) and not has_board(g, 3, True)
         if has_board(g, 3):
             counts[3] += 1
@@ -1133,6 +1155,113 @@ def height_boundary():
     print("Height boundary:", counts[3], "order-three examples,", counts[2], "positive encodings")
 
 
+def mixed_neighborhoods():
+    # Try to realize overlapping, unequal sets of missed points on three
+    # columns. Only inspect cross bits forced by the hypotheses.
+    A, Y = range(4), range(4, 7)
+    v, w, p = 7, 8, 9
+
+    def ladder(g, rows, cols):
+        assert len(set(rows + cols)) == 6
+        return all((y in g[x]) == (i <= j)
+                   for i, x in enumerate(rows) for j, y in enumerate(cols))
+
+    for patterns, extra in product(product(range(4), repeat=4), (0, 1)):
+        # v misses 4 and sees 5. w misses 4,5 and sees 6.
+        edges = list(product(A, Y)) + [(v, 5), (w, 6)]
+        if extra:
+            edges.append((v, 6))
+        edges += [(a, x) for a in A for bit, x in ((2, v), (1, w))
+                  if patterns[a] & bit]
+        if len(set(patterns)) == 4:
+            rows = tuple(patterns.index(t) for t in (3, 2, 0))
+            assert ladder(make_graph(range(9), edges), rows, (w, v, 4))
+            continue
+        for a, b in permutations(A, 2):
+            if patterns[a] != patterns[b]:
+                continue
+            for mask in range(4):
+                links = [(a, p)] + [(x, p) for bit, x in ((1, v), (2, w)) if mask & bit]
+                g = make_graph(range(10), edges + links)
+                assert (ladder(g, (a, b, v), (p, 4, 5))
+                        or ladder(g, (a, b, w), (p, 4, 6))
+                        or ladder(g, (a, v, w), (4, 5, p)))
+    # Three different patterns, with no further distinguisher on that side.
+    # The rows must be a clique or independent. For 00,10,01, reverse
+    # the sides and test a representative pair with a repeated pattern.
+    rows = range(3)
+    for patterns, clique, link in product(combinations(range(4), 3), range(2), range(2)):
+        edges = list(product(rows, Y)) + [(v, 5), (w, 6)]
+        edges += [(a, x) for a in rows for bit, x in ((2, v), (1, w))
+                  if patterns[a] & bit]
+        if clique:
+            edges += list(combinations(rows, 2))
+        if link:
+            edges.append((v, w))
+        if patterns == (0, 1, 2):
+            # Add two columns to Y. Columns 3 and 4 agree on v,w.
+            edges += list(product(rows, (3, 10)))
+            for mask in range(4):
+                links = [(3, p)] + [(x, p) for bit, x in ((1, v), (2, w)) if mask & bit]
+                g = make_graph(range(11), edges + links)
+                assert (ladder(g, (3, 4, v), (p, 0, 2))
+                        or ladder(g, (3, 4, w), (p, 0, 1))
+                        or ladder(g, (3, v, w), (0, 2, p)))
+            continue
+        g = make_graph(range(9), edges)
+        if 0 in patterns:
+            cols = (w, v, 4) if 2 in patterns else (v, w, 4)
+            assert ladder(g, (2, 1, 0), cols)
+        elif clique:
+            assert ladder(g, (2, 1, 4), (w, v, 0))
+        elif not link:
+            assert ladder(g, (2, 1, v), (w, 4, 5))
+        else:
+            assert ladder(g, (5, w, 2), (1, 0, v))
+    # On B = {v,w,c,d}, w is simultaneously the only neighbor of v in
+    # B and the witness distinguishing c from d.
+    a, b, c, d = 0, 1, 4, 5
+    core = list(product((a, b), (v, w, c, d))) + [(a, p), (v, w), (w, c)]
+    for mask in range(4):
+        g = make_graph(range(10), core + [(x, p) for bit, x in ((1, v), (2, w)) if mask & bit])
+        assert (ladder(g, (a, b, v), (p, d, w))
+                or ladder(g, (a, b, w), (p, d, c))
+                or ladder(g, (a, w, v), (d, c, p)))
+
+    # Three points per side do not suffice if twins across sides are allowed.
+    clique = list(combinations(range(6), 2))
+    g = make_graph(range(8), clique + [(6, 0), (6, 3), (7, 1), (7, 4), (6, 7)])
+    for side in (range(3), range(3, 6)):
+        assert all((g[x] ^ g[y]) - {x, y} for x, y in combinations(side, 2))
+        assert len(g[6].intersection(side)) == 1
+    assert not any(ladder(g, seq[:3], seq[3:]) for seq in permutations(g, 6))
+    print("Mixed neighborhoods: forced ladders and the three-column obstruction passed")
+
+
+def dense_components():
+    # The representative graph only. A missing pair at a hub has to
+    # survive the star replacement. Test every hub and matching size.
+    for bipartite in (False, True):
+        n = 24 if bipartite else 12
+        half = n // 2
+        pairs = set(combinations(range(n), 2))
+        possible = {(x, y) for x, y in pairs if not bipartite or x < half <= y}
+        for size in range(half + 1):
+            missing = {(i, i + half) for i in range(size)}
+            original = possible - missing
+            graph = make_graph(range(n), original)
+            assert all(len(d) == n and max(d.values()) <= 3 for d in distances(graph).values())
+            for hub in range(n):
+                star = {e for e in pairs if hub in e}
+                encoded = star | (missing - star)
+                assert k22_free(make_graph(range(n), encoded))
+                flag = {x for e in missing & star for x in e if x != hub}
+                restored = {e for e in possible if
+                            not (bool(flag.intersection(e)) if hub in e else e in encoded)}
+                assert restored == original
+    print("Dense components: star and missing-pair decoding passed")
+
+
 if __name__ == "__main__":
     obstruction_a()
     obstruction_b()
@@ -1143,6 +1272,7 @@ if __name__ == "__main__":
     locality_check()
     copy_substitution()
     compressed_arms()
+    compressed_arms(R=5)
     simultaneous_erasure()
     forest_and_sentences()
     rarity_check()
@@ -1150,4 +1280,6 @@ if __name__ == "__main__":
     numerical_controls()
     stage_bounds()
     height_boundary()
+    mixed_neighborhoods()
+    dense_components()
     print("PASS. Finite controls only. The unbounded quantifiers are proved in main.tex.")
