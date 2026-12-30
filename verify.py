@@ -15,8 +15,9 @@ if not __debug__:
     raise RuntimeError("Assertions must be enabled")
 
 
-def ladder_height(neighborhoods):
-    # Each new row must drop an old column and retain a future one.
+def ladder_height_upper_bound(neighborhoods):
+    # Ladder rows yield strictly decreasing nonempty intersections.
+    # A chain alone need not realize all the required column signatures.
     rows = tuple(set(map(frozenset, neighborhoods)))
 
     @lru_cache(None)
@@ -28,7 +29,7 @@ def ladder_height(neighborhoods):
                 costs.append(1 + more(meet))
         return max(costs)
 
-    return max(1 + more(row) for row in rows if row)
+    return max((1 + more(row) for row in rows if row), default=0)
 
 
 def make_graph(vertices, edges):
@@ -71,7 +72,9 @@ def obstruction_a():
     assert g > 9 and {len(row) for row in base.values()} == {3}
     twins = {3 * x + j: {3 * y + i for y in ys for i in range(3)}
              for x, ys in base.items() for j in range(3)}
-    assert ladder_height(twins.values()) == 2
+    assert ladder_height_upper_bound(twins.values()) == 2
+    # A shared column and one exclusive to the first row witness height two.
+    assert any(twins[0] & row and twins[0] - row for row in twins.values())
     profiles = {frozenset(row) for row in twins.values()}
     assert len(profiles) == 2 * size
     # Testing agreement on a column profile for each fiber predicts every bit.
@@ -123,7 +126,7 @@ def obstruction_b():
     assert board == upper + [set()]
     flipped = [{5 - y for y in range(1, 5) if y not in board[x]}
                for x in (4, 3, 2, 1)]
-    assert flipped == upper and ladder_height(board) == 4
+    assert flipped == upper and ladder_height_upper_bound(board) == 4
     # The two forests use shared cells. Contract each row star.
     cells = range(18, 99)
     row = [(i, 18 + 9 * i + j) for i, j in product(range(9), repeat=2)]
@@ -964,7 +967,7 @@ def stage_bounds():
         assert min(alpha, beta) > 0
         # All lower bounds on w independent of its own polynomial.
         target = max(4, ceil_log2(2 * d * a0), ceil_log2(k * ell * 10 + 1),
-                     d, 12 * t - 1, 2 * ceil_log2(4 * Z + 1),
+                     d, 12 * t * d - 1, 2 * ceil_log2(4 * Z + 1),
                      ceil_log2(2 * tau * d ** d),
                      (E0 + E1 + 2) // alpha + 1, (E0 + C + 2) // beta + 1)
         j = ceil_log2(target)
@@ -972,7 +975,10 @@ def stage_bounds():
             j += 1
         for more in range(3):
             w = 2 ** (j + more)
-            assert w % 2 == 0 and w >= max(4, d) and w + 1 >= 12 * t
+            assert w % 2 == 0 and w >= max(4, d)
+            assert w + 1 >= 12 * t * d
+            # Since e < 3, the degree term in (11) is at most n / 4**(w+1).
+            assert 4 * 3 * t * d <= w + 1
             assert w >= max(ceil_log2(2 * d * a0), ceil_log2(k * ell * 10 + 1))
             assert w // 2 >= max(ceil_log2(4 * Z + 1), ceil_log2(w))
             assert (d - 1) * w >= ceil_log2(2 * tau * d ** d)
@@ -987,6 +993,7 @@ def stage_bounds():
             J = 2 * b * A * k ** 2 * B ** 2
             assert J * (1 + 2 * w + 2 * ceil_log2(k)) <= E2 * w ** (2 * L + 1)
             tested += 1
+    assert tested == 12
     assert Fraction(1, 2 ** 16) + Fraction(1, 4 * 16) + Fraction(1, 4) < Fraction(1, 2)
     print("Exact stage inequalities:", tested, "symbolic parameter checks")
 
@@ -1006,8 +1013,8 @@ def cap_arithmetic():
 
 
 def simultaneous_erasure():
-    # Section 3 of the obstruction record. The matching test on the
-    # incidence graph has rank two after common-block substitution.
+    # Appendix B, simultaneous deletions. The matching test has rank two
+    # on the incidence graph after common-block substitution.
     def budget(f, m):
         if f == 0:
             return 0, 0
@@ -1059,8 +1066,8 @@ def simultaneous_erasure():
         assert sum(item[0] for item in components) == u + 1
         return tuple(component(0) for item in components)
     assert erase(first) == erase(second)
-    # The two red-to-yellow edges, one in each first tag, need a
-    # distinct red neighbor at their own center in the original input.
+    # Apply the red-yellow test within each tag only. Cross-tag pairs
+    # are nonedges. Each (x, i) names one edge at an intact center.
     def original(components):
         return {(x, i) for x, item in enumerate(components) if item[0] > 0 for i in (0, 1)}
 

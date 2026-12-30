@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "Please cite the accompanying preprint when using this software."
 type: software
 title: "Refutation of Property-Preserving First-Order Transduction Sparsification"
-version: "1.0.0"
+version: "1.0.1"
 date-released: "2026-12-30"
 authors:
   - family-names: "Peng"

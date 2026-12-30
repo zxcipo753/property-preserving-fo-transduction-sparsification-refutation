@@ -21,12 +21,12 @@
 
 \begin{abstract}
 We refute the property-level first-order (FO) transduction sparsification conjecture of
-Mählmann and Siebertz (arXiv:2601.15890, Conjecture~1.3, and LICS 2026, Conjecture~3).
+M\"ahlmann and Siebertz (arXiv:2601.15890, Conjecture~1.3, and LICS 2026, Conjecture~3).
 We construct a monadically stable graph class \(\mathcal C_0\) and use the
 FO-transduction-closed property of being first-order transducible from \(\mathcal C_0\).
 Every member has semi-induced half-graph height exactly three and excludes the semi-induced
 co-matching of order three.
-The class admits a one-way first-order interpretation from nowhere dense incidence graphs.
+We give a one-way FO interpretation on point-marked incidence graphs from a nowhere dense class.
 Yet for every pair of first-order transductions \(S,U\) with arbitrary fixed positive copying
 factors and every integer \(b\ge1\), some member of \(\mathcal C_0\) is absent from
 \[
@@ -65,9 +65,9 @@ outputs over all inputs in \(\mathcal A\) and all permitted choices. Write
 \(\mathcal P(\mathcal A)\) and \(\mathcal E\preceq\mathcal A\) imply
 \(\mathcal P(\mathcal E)\).
 
-Mählmann and Siebertz ask whether the following conditions are equivalent for every such
-property and every graph class \(\mathcal A\) (see \cite[Conjecture~1.3]{MSpre} and
-\cite[Conjecture~3]{MSlics}).
+M\"ahlmann and Siebertz ask whether, for every nontrivial transduction-closed property
+\(\mathcal P\) and every graph class \(\mathcal A\), the following conditions are equivalent
+(see \cite[Conjecture~1.3]{MSpre} and \cite[Conjecture~3]{MSlics}).
 \begin{enumerate}
 \item \(\mathcal A\) has property \(\mathcal P\) and bounded height.
 \item There is a weakly sparse class \(\mathcal D\) with property \(\mathcal P\) such that
@@ -80,10 +80,9 @@ fixed transduction image directly.
 
 For comparison, unrestricted sparsification of monadically stable classes asks for a sparse
 source from which the original class can be transduced. It imposes no requirement that the
-source inherit a prescribed class property. Our companion work concerns this unrestricted
-problem.\footnote{See \url{https://doi.org/10.5281/zenodo.25781700}.} The construction here
-gives the one-way representation explicitly. All arguments for the separation are
-self-contained.
+source inherit a prescribed class property. Our companion work \cite{PW} concerns this
+unrestricted problem. The construction here gives the one-way representation explicitly.
+All arguments for the separation are self-contained.
 
 \begin{theorem}\label{thm:main}
 There is a class \(\mathcal C_0\) consisting of one graph at each of a strictly increasing
@@ -104,14 +103,17 @@ Both classes admit a one-way FO transduction from a nowhere dense sequence of in
 of girth tending to infinity. The separation holds even if intermediate graphs may have loops.
 \end{theorem}
 
-Braunfeld, Ne\v{s}et\v{r}il, Ossona de Mendez and Siebertz posed the earlier question about weakly
-sparse representatives \cite[Proposition~81(2)]{BNOS}. Their discussion also uses the
-principal property of transducibility from a given class. The proposition states an
-equivalence and leaves the representative assertion open. The bounded-expansion qualification
-in the conjecture preceding it is a separate issue. The property in the question above need
-not be a bound on a particular width parameter. In particular the cases of bounded
-shrub-depth, linear clique-width, clique-width, twin-width and merge-width discussed alongside
-the question do not impose a width hypothesis here.
+Braunfeld, Ne\v{s}et\v{r}il, Ossona de Mendez and Siebertz ask whether every monadically
+stable class has a weakly sparse representative in its transduction-equivalence class
+\cite{BNOS} (HTML Proposition~81(2), PDF/LMCS Proposition~21.15(2)). Under their convention
+that every class contains the empty graph, the hereditary closure of \(\mathcal C_0\) is
+the counterexample to item~(2). The equivalence proved in that proposition remains valid.
+Their discussion also uses the principal property of transducibility from a given class.
+The bounded-expansion qualification in the preceding conjecture is a separate issue.
+The property in the question above need not be a bound on a particular width parameter.
+In particular the cases of bounded shrub-depth, linear clique-width, clique-width,
+twin-width and merge-width discussed alongside the question do not impose a width
+hypothesis here.
 
 \subsection{A common format for fixed copying factors}\label{sec:copy}
 
@@ -434,7 +436,8 @@ sets, each of radius at most \(r\) internally, with an edge between every two se
 sets give a cycle of length at most \(6r+3\) by using the three links and joining the
 attachment points inside each set by a simple path of length at most \(2r\), possibly zero.
 Thus the late graphs exclude even a triangle at that depth, and the finitely many earlier
-orders give a clique bound. The common-block test already gives the one-way interpretation.
+orders give a clique bound. With the point predicate, the common-block test gives the
+one-way interpretation.
 \end{proof}
 
 The argument for the height bound uses only the fixed pullback of the edge tests and the tree
@@ -1150,13 +1153,14 @@ remote existence. With at most \(m\) close packing witnesses the decisive global
 
 \subsection{Selection, tags and pointed arms}
 
-Ignoring selection can falsely force a biclique. On four points of a clique take adjacency and
-select just two points. An imagined four-arm symmetry of the unmarked input gives no four
-selected vertices. One can place this clique at the center of a regular incidence tree with
-identical unmarked arms. All actual domain choices must be part of the arm types. Similarly,
-the edge rule joining only the two tags of the same origin produces a matching even over
-independent points. Treating different tags at one origin as a pair of distant vertices loses
-every one of these edges.
+Ignoring selection can falsely force a biclique. Take \(b=2\), one tag and more than
+\(4B_L\) isolated points with identical marks apart from selection. Use the constant-true
+off-diagonal edge test and select just two points. Omitting the selection bit gives a single
+type with more than \(2bB_L\) occurrences and a true far answer. Yet the output has just one
+edge, so it contains no \(K_{2,2}\). All actual domain choices must be part of the arm types.
+Similarly, the edge rule joining only the two tags of the same origin produces a matching even
+over independent points. Treating different tags at one origin as a pair of distant vertices
+loses every one of these edges.
 
 Matching arm roots without reserving a choice for the endpoint is insufficient. Two
 identically colored roots with differently colored children already agree at rank zero, while
@@ -1209,7 +1213,9 @@ different. Hence the retained graph, these marks and the global bits do not dete
 labeled answer. The full record in Section~\ref{sec:decode} tells the roots apart by their
 original incident histograms.
 
-For the rank-two pullback and two copies, the recursion of Lemma~\ref{lem:local} gives
+For two copies, apply the red--yellow test within each tag and set every cross-tag answer
+to false. Each edge of the one-copy matching then gives two disjoint edges.
+For the rank-two pullback, the recursion of Lemma~\ref{lem:local} gives
 \(R=77\) and \(q=64\). Thus \(L=155\), \(v=298\), \(u=299\), and all \(300\) pure blocks at
 the intact root can be omitted simultaneously. The finite check uses these parameters.
 Decoding never compares formula values computed on the thinned graph.
@@ -1223,18 +1229,19 @@ answer of one is kept and the clique is dropped, all six internal nonedges of th
 be read incorrectly. The incidences to the clique block are exceptional, so
 Lemma~\ref{lem:outward} does not apply. The two safeguards have independent proofs.
 
-For the degree-based bound, a rare type refers to counts of original points with all their
-selection bits. If one counted unselected occurrences as eligible while omitting selection
-from the type, the four-point selection example would also spoil the greedy construction. The
-\(2b\) choices avoid the union of at most \(2b-1\) earlier balls, even for coincident types.
+Lemma~\ref{lem:rare} counts occurrences on original points and includes all selection bits
+in the type. In the isolated-point example above, only two occurrences are eligible, so
+the selected type is rare. When both counts exceed \(2bB_L\), each of the \(2b\) greedy
+choices avoids the union of at most \(2b-1\) earlier balls, even for coincident types.
 The exceptional list is indexed by a rare point, an arbitrary close point and \emph{two} tags.
 Its cost therefore involves \(B_L^2 k^2\), with a factor for the number of types. Counting
 only the rare origins would not pay for the lost neighbors.
 
-Under the full criterion an occurrence of a type in an arm can be moved two steps farther from
-the central block, by passing through a second child of the same type at the target point.
-Repeating this with the same rank budget gives distant occurrences in separate arms. The proof
-nevertheless includes the larger degree-based charge. The verifier represents the finite tree
+Under the full criterion, each two-step push in Lemma~\ref{lem:outward} starts at a distance
+\(1\le j\le R\) from the central block. A second child of the same type at the target point
+gives an occurrence at distance \(j+2\). Repeating with the same rank budget until the
+distance exceeds \(R\) gives distant occurrences in separate arms. The proof nevertheless
+includes the larger degree-based charge. The verifier represents the finite tree
 exactly by sharing identical subtrees recursively. The root has four arms. Internal points
 have many identical pure directions and one mixed direction. The recurrence computes true
 rooted neighborhoods including the parent direction, so it checks the outward displacement
@@ -1322,8 +1329,9 @@ or a co-matching of order three.
 \subsection{Predictions by common labels}
 
 A different height-two example obstructs the tactic of predicting a relation by intersections
-of boundedly many families of labels with sparse incidences. The following argument is
-independent of the class separation.
+of boundedly many families of labels with sparse incidences. We recall the obstruction from
+our companion paper \cite[Section~8]{PW}, including the twin blow-up, the bound on labels
+and the three-color estimate. The argument is independent of the class separation.
 
 Call the two parts of a bipartite graph rows and columns. In a round, labels are copies of
 input vertices, with at most \(k\) labels per vertex. The two incidence relations between
@@ -1425,15 +1433,21 @@ constrain an arbitrary decoder.
 
 \subsection{A shallow minor in the union of two forests}
 
-Separate sparse encodings also need not combine to give a sparse graph. On \(m^2\) cells make
-row stars with one set of hubs and column stars with a different set of hubs. Each graph is a
-forest. In the union, take each row hub with its cells as one radius-one branch set, and each
-column hub as a singleton. These are disjoint and realize a depth-one \(K_{m,m}\) minor. For a
+We recall the two-forest example from our companion paper
+\cite[Section~8, \emph{Joint sparsity}]{PW}. On \(m^2\) cells make row stars with one set of
+hubs and column stars with a different set of hubs. Each graph is a forest. Their union is
+the one-subdivision of \(K_{m,m}\), hence four-cycle-free. The family of unions is therefore
+weakly sparse.
+
+Take each row hub with its cells as one radius-one branch set and each column hub as a
+singleton. These sets are disjoint and realize a depth-one \(K_{m,m}\) minor. For a
 depth-two clique minor include column hub \(i\) in row set \(i\) via its diagonal cell. The
 enlarged sets have radius at most two, and the cell in row \(i\), column \(j\) gives a link
-from set \(i\) to set \(j\) whenever \(i\ne j\). The minor exists for every \(m\), and the
-verifier checks the bipartite model at \(m=9\). The forest in Lemma~\ref{lem:forest} is proved
-acyclic for the entire induced union, including every edge between balls.
+from set \(i\) to set \(j\) whenever \(i\ne j\). In a nowhere dense class, depth-two clique
+minors have bounded order. Here their orders grow with \(m\), ruling out both nowhere
+denseness and bounded expansion.
+The verifier checks the bipartite model at \(m=9\). The forest in Lemma~\ref{lem:forest} is
+proved acyclic for the entire induced union, including every edge between balls.
 
 \section{Scope of the finite checks}\label{app:finite}
 
@@ -1464,30 +1478,42 @@ Qian Peng and Peiwei Wu conceived the research program, shaped the mathematical 
 \begin{thebibliography}{9}
 
 \bibitem{BNOS}
-S.~Braunfeld, J.~Ne\v{s}et\v{r}il, P.~Ossona de Mendez and S.~Siebertz.
-\emph{On the first-order transduction quasiorder of hereditary classes of graphs}.
-\href{https://arxiv.org/html/2208.14412v8}{arXiv:2208.14412v8},
-Section~3 and Proposition~81(2).
+Samuel Braunfeld, Jaroslav Ne\v{s}et\v{r}il, Patrice Ossona de Mendez and Sebastian Siebertz.
+\emph{On first-order transductions of classes of graphs}.
+\href{https://lmcs.episciences.org/15918}{Logical Methods in Computer Science}
+\textbf{21}(2), article~26 (2025).
+\href{https://arxiv.org/html/2208.14412v8}{arXiv:2208.14412v8}, Section~3 and
+HTML Proposition~81(2), PDF/LMCS Proposition~21.15(2).
 
 \bibitem{MSpre}
-N.~Mählmann and S.~Siebertz.
+Nikolas M\"ahlmann and Sebastian Siebertz.
+\emph{Existential Positive Transductions of Sparse Graphs}.
 \href{https://arxiv.org/html/2601.15890v1}{arXiv:2601.15890v1} (2026).
 Introduction, Conjecture~1.3, and Section~2.
 
 \bibitem{MSlics}
-N.~Mählmann and S.~Siebertz.
-\emph{41st Annual ACM/IEEE Symposium on Logic in Computer Science (LICS 2026)},
+Nikolas M\"ahlmann and Sebastian Siebertz.
+\emph{Existential Positive Transductions of Sparse Graphs}.
+In \emph{41st Annual Symposium on Logic in Computer Science (LICS 2026)},
 LIPIcs \textbf{380}, article~67 (2026).
 \href{https://doi.org/10.4230/LIPIcs.LICS.2026.67}{doi:10.4230/LIPIcs.LICS.2026.67}.
 Introduction, Conjecture~3, and Section~2.
 
 \bibitem{existential}
-\href{https://hexagonmath.org/2612.04127v2}{2612.04127v2} (2026).
-Abstract on existential-positive transductions, referring to Conjecture~1.6.
+Linh V.~H.~Le.
+\emph{Existential-Positive Sparsification of Partially Reflexive Monadically Dependent Graph Classes}.
+\href{https://hexagonmath.org/2612.04127v2}{Hexagon 2612.04127v2} (2026).
 
 \bibitem{reversal}
-\href{https://arxiv.org/abs/2601.14906}{arXiv:2601.14906} (2026).
-Abstract on efficient reversal of transductions.
+Jan Dreier, Jakub Gajarsk\'{y} and Micha{\l} Pilipczuk.
+\emph{Efficient reversal of transductions of sparse graph classes}.
+\href{https://arxiv.org/abs/2601.14906v1}{arXiv:2601.14906v1} (2026).
+
+\bibitem{PW}
+Qian Peng and Peiwei Wu.
+\emph{Sparsification of Monadically Stable Graph Classes by First-Order Transductions}.
+Zenodo, v1.0.0 (2026).
+\href{https://doi.org/10.5281/zenodo.25781701}{doi:10.5281/zenodo.25781701}.
 
 \end{thebibliography}
 \end{document}
