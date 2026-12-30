@@ -1,0 +1,33 @@
+{
+  "title": "Refutation of Property-Preserving First-Order Transduction Sparsification",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "version": "1.0.0",
+  "publication_date": "2026-12-30",
+  "creators": [
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485"
+    },
+    {
+      "name": "Wu, Peiwei",
+      "orcid": "0009-0008-3096-1669"
+    }
+  ],
+  "description": "We refute the property-preserving first-order transduction sparsification conjecture of Mählmann and Siebertz. We construct a monadically stable graph class with bounded semi-induced half-graph height and a sparse incidence representation. The property of being transducible from this class is closed under first-order transductions. No weakly sparse class with this property generates the whole class by a fixed first-order transduction, even with arbitrary fixed copying factors. The separation extends to the hereditary closure.\n\nThe script verify.py checks finite examples and arithmetic inequalities from the proof.",
+  "keywords": [
+    "first-order transductions",
+    "monadic stability",
+    "graph sparsification",
+    "finite model theory",
+    "incidence graphs"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/zxcipo753/property-preserving-fo-transduction-sparsification-refutation",
+      "scheme": "url",
+      "relation": "isSupplementedBy",
+      "resource_type": "software"
+    }
+  ]
+}
