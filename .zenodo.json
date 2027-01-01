@@ -1,9 +1,5 @@
 {
-  "title": "Refutation of Property-Preserving First-Order Transduction Sparsification",
-  "upload_type": "publication",
-  "publication_type": "preprint",
-  "version": "1.0.3",
-  "publication_date": "2026-12-30",
+  "title": "Property-Preserving Sparsification by First-Order Transductions Fails at Half-Graph Height Three",
   "creators": [
     {
       "name": "Peng, Qian",
@@ -14,7 +10,13 @@
       "orcid": "0009-0008-3096-1669"
     }
   ],
-  "description": "We construct a monadically stable graph class of semi-induced half-graph height three with no weakly sparse representative under first-order transduction equivalence. For any two fixed transductions and any fixed biclique exclusion on the intermediate graphs, only finitely many members of our computable sequence can be recovered from the whole sequence. The hereditary closure also refutes the property-preserving sparsification conjecture. Adding all loops gives a counterexample to the existential positive refinement for reflexive graphs. Both classes have explicit one-way sparse representations. At height at most two every class of simple graphs is equivalent without copying to a class excluding the biclique of order four. The Lean 4 proofs cover the separation, the reflexive and subsequence results, the height-two encodings and the obstruction to prediction by common labels.",
+  "version": "1.0.4",
+  "publication_date": "2026-12-30",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "access_right": "open",
+  "license": "cc-by-4.0",
+  "description": "First released on 2026-12-30 under the title \"Refutation of Property-Preserving First-Order Transduction Sparsification\" (v1 DOI: 10.5281/zenodo.25784902); We construct a monadically stable class of graphs of semi-induced half-graph height three with no weakly sparse representative under first-order transduction equivalence. The threshold is sharp. Every class of simple graphs of height at most two is equivalent without copying to a class excluding $K_{4,4}$ as a subgraph. Our graphs are the shadows of a computable sequence of hypergraphs whose incidence graphs form a nowhere dense class. For any $b\\ge1$ and any fixed pair of transductions, even with copying, only finitely many terms are recoverable from the entire sequence through $K_{b,b}$-free intermediate graphs. Taking transducibility from the sequence as the property refutes the conjecture of Mählmann and Siebertz. The hereditary closure also has no weakly sparse representative. The shadows exclude semi-induced co-matchings of order three, so adding all loops refutes the existential positive refinement. When source and target have the same order, we omit blocks with interchangeable branches because a short path through such a block between the origins of an intermediate edge would force a forbidden biclique. For each sufficiently late target of order $n$, the prescribed girths allow a forest encoding with at most $n!\\,2^{O(n)}$ labeled outputs on $[n]$ from all later terms combined. A companion Lean 4 archive formalizes all seventeen numbered results.",
   "keywords": [
     "first-order transductions",
     "monadic stability",
@@ -24,24 +26,19 @@
   ],
   "related_identifiers": [
     {
-      "identifier": "https://github.com/zxcipo753/property-preserving-fo-transduction-sparsification-refutation",
-      "scheme": "url",
-      "relation": "isSupplementedBy",
-      "resource_type": "software"
-    },
-    {
       "identifier": "10.5281/zenodo.25784901",
-      "scheme": "doi",
       "relation": "isVersionOf",
-      "resource_type": "publication-preprint"
+      "scheme": "doi"
     },
     {
-      "identifier": "10.5281/zenodo.25785913",
-      "scheme": "doi",
+      "identifier": "10.5281/zenodo.25810496",
       "relation": "isNewVersionOf",
-      "resource_type": "publication-preprint"
+      "scheme": "doi"
+    },
+    {
+      "identifier": "https://github.com/zxcipo753/property-preserving-fo-transduction-sparsification-refutation",
+      "relation": "isSupplementedBy",
+      "scheme": "url"
     }
-  ],
-  "license": "cc-by-4.0",
-  "access_right": "open"
+  ]
 }
