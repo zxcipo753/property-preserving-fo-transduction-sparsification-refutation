@@ -1,0 +1,43 @@
+{
+  "challenge_module": "SparsificationChallenge",
+  "solution_module": "SparsificationSolution",
+  "theorem_names": [
+    "Sparsification.strict_separation",
+    "Sparsification.finite_separation",
+    "Sparsification.diagonal_of_finite",
+    "Sparsification.ep",
+    "Sparsification.ep_of_witness",
+    "Sparsification.ep_of_finite",
+    "Sparsification.reflexive_shadow",
+    "Sparsification.principal",
+    "Sparsification.subsequences_of_finite",
+    "Sparsification.subsequences_of_avoidance",
+    "Sparsification.locality",
+    "Sparsification.formula_local",
+    "Sparsification.trees",
+    "Sparsification.stable",
+    "Sparsification.forest_bound",
+    "Sparsification.effective_cover",
+    "Sparsification.incidence_output",
+    "Sparsification.rare_endpoints",
+    "Sparsification.far_table_exists",
+    "Sparsification.monochromatic",
+    "Sparsification.pruned_lower_from_samples",
+    "Sparsification.strict_count",
+    "Sparsification.no_sparse",
+    "Sparsification.miss_hereditary",
+    "Sparsification.height_three_bound",
+    "Sparsification.exact_height",
+    "Sparsification.nearcomplete",
+    "Sparsification.two",
+    "Sparsification.lower",
+    "Sparsification.label_obstruction",
+    "Sparsification.no_flat",
+    "Sparsification.defeats"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
